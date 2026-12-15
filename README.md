@@ -1,6 +1,6 @@
 # Fluent Text
 
-![Version](https://img.shields.io/badge/version-1.9-blue.svg)
+![Version](https://img.shields.io/badge/version-1.11-blue.svg)
 ![Licence MIT](https://img.shields.io/badge/Licence-MIT-green.svg)
 ![Firefox](https://img.shields.io/badge/Firefox-Compatible-0DBA2D?logo=firefox-browser&logoColor=white)
 ![Chrome](https://img.shields.io/badge/Chrome-Compatible-0DBA2D?logo=google-chrome&logoColor=white)
@@ -16,7 +16,7 @@ Développé premièrement pour Firefox, **Fluent Text** est une **extension pour
 ## Fonctionnalités et limitations
 
 * Glissement fluide du curseur lors de la frappe
-* Changement automatique de la couleur du curseur entre noir et blanc
+* Couleur du curseur au choix : automatique (noir ou blanc selon le champ, par défaut), bleu, rose, rouge, vert ou jaune. Les couleurs s'éclaircissent légèrement sur fond sombre.
 * Plusieurs paramètrès personnalisables : le niveau de glissement, le clignotement, l'épaisseur, la hauteur et l'opacité du curseur.
 * **Il est possible de désactiver l'extension partout ou que pour le site actuel** pour permettre à chacun de désactiver sur les sites qui pourraient ne pas marcher convenablement. D'ailleurs, il n'est pas garanti que l'extension marchera sur tous les sites.
 * Il n'est pas possible de rentre la frappe de la recherche via la barre de recherche du navigateur fluide car c'est un composant du navigateur et non de la page web sur laquelle l'extension peut agir.

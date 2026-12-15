@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const save = values => browser.storage.local.set(values);
 
 async function init() {
-  const s = await browser.storage.local.get({ enabled: true, speed: 80, blink: 1100, width: 1.5, height: 90, opacity: 80, disabledSites: [] });
+  const s = await browser.storage.local.get({ enabled: true, speed: 80, blink: 1100, width: 1.5, height: 90, opacity: 80, color: "auto", disabledSites: [] });
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
   let site = "";
   try { site = new URL(tab.url).hostname; } catch (e) { /* page sans adresse lisible */ }
@@ -32,6 +32,11 @@ async function init() {
     show();
     input.oninput = () => { show(); save({ [key]: Number(input.value) }); };
   }
+
+  const swatches = [...document.querySelectorAll("input[name=color]")];
+  const current = swatches.find(r => r.value === s.color) || swatches[0];
+  current.checked = true;
+  for (const r of swatches) r.onchange = () => r.checked && save({ color: r.value });
 
   // Aperçu en direct : le texte s'écrit tout seul, puis s'efface, en boucle. Les réglages
   // s'appliquent au curseur pendant la frappe, sans que l'animation reparte du début.

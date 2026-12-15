@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Fluent Text",
-  "version": "1.10",
+  "version": "1.11",
   "description": "Un curseur de saisie qui glisse et clignote en douceur.",
   "permissions": ["storage", "activeTab"],
   "content_scripts": [

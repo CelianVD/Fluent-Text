@@ -10,6 +10,17 @@
 
 <section>
   <input type="text" id="preview" value="" spellcheck="false">
+  <div class="colors" role="radiogroup" aria-label="Couleur du curseur">
+    <span>Couleur</span>
+    <div class="swatches">
+      <input type="radio" name="color" value="auto" class="swatch" aria-label="Automatique (noir ou blanc)" title="Automatique">
+      <input type="radio" name="color" value="blue" class="swatch" aria-label="Bleu" title="Bleu">
+      <input type="radio" name="color" value="pink" class="swatch" aria-label="Rose" title="Rose">
+      <input type="radio" name="color" value="red" class="swatch" aria-label="Rouge" title="Rouge">
+      <input type="radio" name="color" value="green" class="swatch" aria-label="Vert" title="Vert">
+      <input type="radio" name="color" value="yellow" class="swatch" aria-label="Jaune" title="Jaune">
+    </div>
+  </div>
   <label class="slider">Glissement <b id="speedValue"></b><input type="range" id="speed" min="30" max="200" step="10"></label>
   <label class="slider">Clignotement <b id="blinkValue"></b><input type="range" id="blink" min="500" max="2000" step="100"></label>
   <label class="slider">Épaisseur <b id="widthValue"></b><input type="range" id="width" min="1" max="3" step="0.5"></label>

@@ -6,7 +6,7 @@
     "fontWeight", "fontStretch", "fontSize", "fontFamily", "lineHeight", "textAlign", "textTransform",
     "textIndent", "letterSpacing", "wordSpacing", "tabSize", "overflowWrap", "wordBreak"];
 
-  let settings = { enabled: true, speed: 80, blink: 1100, width: 1.5, height: 90, opacity: 80, disabledSites: [] };
+  let settings = { enabled: true, speed: 80, blink: 1100, width: 1.5, height: 90, opacity: 80, color: "auto", disabledSites: [] };
   let host, caret, blink, mirror, morph;
   let fromNative = false; // au retour d'un mouvement, on part de l'aspect du curseur natif
   const MORPH = 160;
@@ -26,8 +26,22 @@
   const SENSITIVE = /\b(cc-|one-time-code|current-password|new-password)/i;
   const LIMITS = { speed: [30, 200, 80], blink: [500, 2000, 1100], width: [1, 3, 1.5], height: [60, 100, 90], opacity: [30, 100, 80] };
 
+  // Couleurs système d'Apple : [version claire, version pour fond sombre].
+  const PALETTE = {
+    blue: ["#007aff", "#0a84ff"], pink: ["#ff4fa8", "#ff69b8"], red: ["#ff3b30", "#ff453a"],
+    green: ["#34c759", "#30d158"], yellow: ["#ffcc00", "#ffd60a"]
+  };
+
+  // Vrai si la couleur (rgb/rgba) est claire, donc probablement posée sur un fond sombre.
+  function isLight(color) {
+    const n = color.match(/[\d.]+/g);
+    if (!n || n.length < 3 || !color.startsWith("rgb")) return false;
+    return (0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2]) / 255 > 0.6;
+  }
+
   // Les valeurs du stockage ne sont jamais utilisées sans contrôle.
   function sanitize(s) {
+    if (s.color !== "auto" && !(s.color in PALETTE)) s.color = "auto";
     for (const [key, [min, max, fallback]] of Object.entries(LIMITS)) {
       s[key] = Number.isFinite(s[key]) ? Math.min(max, Math.max(min, s[key])) : fallback;
     }
@@ -208,7 +222,13 @@
     if (isInvisible(color)) return hideCaret();
     const ms = carried || performance.now() < snapUntil ? 0 : settings.speed;
     caret.style.transition = `transform ${ms}ms ease-out, height ${ms}ms ease-out`;
-    caret.style.background = color;
+    let paint = color;
+    if (settings.color !== "auto") {
+      // Le texte du champ indique si le fond est sombre (sinon, on se fie au curseur natif).
+      const text = getComputedStyle(source).color;
+      paint = PALETTE[settings.color][isLight(isInvisible(text) ? color : text) ? 1 : 0];
+    }
+    caret.style.background = paint;
     const h = pos.h * settings.height / 100;
     const max = settings.opacity / 100;
     caret.style.width = settings.width + "px";
