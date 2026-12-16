@@ -46,19 +46,8 @@
     return (0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2]) / 255 > 0.6;
   }
 
-  // Les iframes suivent le réglage du site affiché dans l'onglet.
-  function siteName() {
-    const origins = location.ancestorOrigins;
-    if (origins && origins.length) {
-      try { return new URL(origins[origins.length - 1]).hostname; } catch (e) { /* origine opaque */ }
-    }
-    return location.hostname;
-  }
-  // Activée partout sauf sur les sites listés, ou désactivée partout sauf sur les sites listés.
-  function active() {
-    const site = siteName();
-    return settings.enabled ? !settings.disabledSites.includes(site) : settings.enabledSites.includes(site);
-  }
+  // Activée partout dès que l'extension est active.
+  const active = () => Boolean(settings.enabled);
 
   function build() {
     if (host) return;
