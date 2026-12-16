@@ -80,6 +80,31 @@ async function init() {
   };
   renderSites();
 
+  // Ajout d'un site à la main : adresse complète ou simple nom de domaine. Il va dans la
+  // liste qui compte pour le mode actuel (sites désactivés si l'extension est active partout,
+  // sites autorisés sinon), comme l'interrupteur du site.
+  const parseHost = text => {
+    text = text.trim();
+    if (!text) return "";
+    try { return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : "https://" + text).hostname; } catch (e) { return ""; }
+  };
+  const addSite = () => {
+    const host = parseHost($("newSite").value);
+    $("newSite").setAttribute("aria-invalid", !host && $("newSite").value.trim() !== "");
+    if (!host) return;
+    const list = s.enabled ? "disabledSites" : "enabledSites";
+    if (!s[list].includes(host)) {
+      s[list].push(host);
+      save({ [list]: s[list] });
+    }
+    $("newSite").value = "";
+    renderSite();
+    renderSites();
+  };
+  $("addSite").onclick = addSite;
+  $("newSite").onkeydown = e => { if (e.key === "Enter") addSite(); };
+  $("newSite").oninput = () => $("newSite").removeAttribute("aria-invalid");
+
   $("enabled").onchange = e => {
     s.enabled = e.target.checked;
     renderSite();
@@ -179,6 +204,9 @@ async function init() {
       const ok = ratio >= 3; // seuil WCAG 1.4.11 pour un élément non textuel
       box.classList.toggle("fail", !ok);
       box.setAttribute("aria-pressed", name === editing);
+      const tab = document.querySelector(`.tab[data-edit=${name}]`);
+      tab.setAttribute("aria-selected", name === editing);
+      tab.querySelector("i").style.background = color;
       box.querySelector("i").style.cssText = `background:${color};opacity:${s.opacity / 100}`;
       // Tronqué, pas arrondi : 2,99 ne doit pas s'afficher « 3,0 ».
       const shown = (Math.floor(ratio * 10) / 10).toLocaleString(api.i18n.getUILanguage(), { minimumFractionDigits: 1 });
@@ -227,9 +255,9 @@ async function init() {
     syncSliders();
   };
   $("hex").onchange = () => { $("hex").value = editedColor(); };
-  for (const name of ["onLight", "onDark"]) {
-    document.querySelector("." + name).onclick = () => {
-      editing = name;
+  for (const el of document.querySelectorAll("[data-edit]")) {
+    el.onclick = () => {
+      editing = el.dataset.edit;
       showEdited();
       renderChecks();
     };

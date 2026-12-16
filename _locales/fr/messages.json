@@ -39,7 +39,7 @@
     "message": "Glissement"
   },
   "blink": {
-    "message": "Clignotement"
+    "message": "Type de clignotement"
   },
   "width": {
     "message": "Épaisseur"
@@ -172,5 +172,8 @@
   },
   "removeSite": {
     "message": "Retirer ce site"
+  },
+  "addSite": { 
+    "message": "Ajouter un site" 
   }
 }

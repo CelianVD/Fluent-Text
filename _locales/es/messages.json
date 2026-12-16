@@ -39,7 +39,7 @@
     "message": "Deslizamiento"
   },
   "blink": {
-    "message": "Parpadeo"
+    "message": "Tipo de parpadeo"
   },
   "width": {
     "message": "Grosor"
@@ -172,5 +172,8 @@
   },
   "removeSite": {
     "message": "Quitar este sitio"
+  },
+  "addSite": { 
+    "message": "Añadir un sitio" 
   }
 }

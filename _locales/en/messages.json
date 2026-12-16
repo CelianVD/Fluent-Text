@@ -39,7 +39,7 @@
     "message": "Glide"
   },
   "blink": {
-    "message": "Blink"
+    "message": "Blink style"
   },
   "width": {
     "message": "Thickness"
@@ -172,5 +172,8 @@
   },
   "removeSite": {
     "message": "Remove this site"
+  },
+  "addSite": { 
+    "message": "Add a site" 
   }
 }
