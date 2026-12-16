@@ -1,4 +1,4 @@
-const { api, LIMITS, load } = FluentSettings;
+const { api, LIMITS, PRESETS, load, sameSite, matchSite, parseSite } = FluentSettings;
 const $ = id => document.getElementById(id);
 const t = key => api.i18n.getMessage(key);
 
@@ -41,12 +41,70 @@ async function init() {
 
   // Activée partout : l'interrupteur du site la désactive pour ce site. Désactivée partout :
   // il l'active uniquement pour ce site.
+  // Si une règle « *. » couvre le site, l'interrupteur est verrouillé : le basculer
+  // toucherait aussi les autres sous-domaines. La règle se retire dans la liste.
   const renderSite = () => {
-    $("site").checked = s.enabled ? !s.disabledSites.includes(site) : s.enabledSites.includes(site);
-    $("site").disabled = !site;
-    $("siteHint").hidden = s.enabled || !site;
+    const rules = s[s.enabled ? "disabledSites" : "enabledSites"];
+    const listed = !!site && rules.some(rule => matchSite(rule, site));
+    const wild = site && rules.find(rule => rule.startsWith("*.") && matchSite(rule, site));
+    $("site").checked = s.enabled ? !listed : listed;
+    $("site").disabled = !site || !!wild;
+    $("siteHint").textContent = wild ? `${t("siteCoveredBy")} ${wild}` : t("thisSiteOnly");
+    $("siteHint").hidden = !site || (s.enabled && !wild);
   };
   renderSite();
+
+  // Liste des sites enregistrés, avec un bouton pour retirer chacun.
+  const renderSites = () => {
+    let total = 0;
+    for (const group of document.querySelectorAll("[data-list]")) {
+      const list = group.dataset.list;
+      group.hidden = !s[list].length;
+      total += s[list].length;
+      group.querySelector("ul").replaceChildren(...[...s[list]].sort().map(host => {
+        const item = document.createElement("li");
+        const name = document.createElement("span");
+        const remove = document.createElement("button");
+        name.textContent = name.title = host;
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.title = t("removeSite");
+        remove.setAttribute("aria-label", `${t("removeSite")} : ${host}`);
+        remove.onclick = () => {
+          s[list] = s[list].filter(h => h !== host);
+          save({ [list]: s[list] });
+          renderSite();
+          renderSites();
+          (document.querySelector("#sites li button") || document.querySelector("#sites summary")).focus();
+        };
+        item.append(name, remove);
+        return item;
+      }));
+    }
+    $("siteCount").textContent = total;
+    $("noSites").hidden = total > 0;
+  };
+  renderSites();
+
+  // Ajout d'un site à la main : adresse complète ou simple nom de domaine. Il va dans la
+  // liste qui compte pour le mode actuel (sites désactivés si l'extension est active partout,
+  // sites autorisés sinon), comme l'interrupteur du site.
+  const addSite = () => {
+    const host = parseSite($("newSite").value);
+    $("newSite").setAttribute("aria-invalid", !host && $("newSite").value.trim() !== "");
+    if (!host) return;
+    const list = s.enabled ? "disabledSites" : "enabledSites";
+    if (!s[list].some(h => sameSite(h, host))) {
+      s[list].push(host);
+      save({ [list]: s[list] });
+    }
+    $("newSite").value = "";
+    renderSite();
+    renderSites();
+  };
+  $("addSite").onclick = addSite;
+  $("newSite").onkeydown = e => { if (e.key === "Enter") addSite(); };
+  $("newSite").oninput = () => $("newSite").removeAttribute("aria-invalid");
 
   $("enabled").onchange = e => {
     s.enabled = e.target.checked;
@@ -55,9 +113,19 @@ async function init() {
   };
   $("site").onchange = e => {
     const list = s.enabled ? "disabledSites" : "enabledSites";
-    s[list] = s[list].filter(h => h !== site);
+    s[list] = s[list].filter(h => !sameSite(h, site));
     if (e.target.checked !== s.enabled) s[list].push(site);
     save({ [list]: s[list] });
+    renderSites();
+  };
+
+  // Met à jour l'affichage d'une jauge (valeur et remplissage).
+  const shows = {};
+  // Préréglage enfoncé : seulement si toutes ses valeurs correspondent.
+  const markPreset = () => {
+    for (const b of document.querySelectorAll("[data-preset]")) {
+      b.setAttribute("aria-pressed", Object.entries(PRESETS[b.dataset.preset]).every(([k, v]) => s[k] === v));
+    }
   };
 
   for (const [key, unit] of [["speed", " ms"], ["blink", " ms"], ["width", " px"], ["height", " %"], ["opacity", " %"]]) {
@@ -70,15 +138,155 @@ async function init() {
     };
     input.value = s[key];
     show();
-    input.oninput = () => { show(); save({ [key]: Number(input.value) }); };
+    shows[key] = show;
+    input.oninput = () => {
+      s[key] = Number(input.value);
+      show();
+      markPreset();
+      if (key === "opacity") renderChecks();
+      save({ [key]: s[key] });
+    };
   }
+
+  // Type de clignotement : sans clignotement, sa durée n'a plus d'effet.
+  const renderBlink = () => {
+    $("blinkStyle").value = s.blinkStyle;
+    $("blink").disabled = s.blinkStyle === "none";
+  };
+  $("blinkStyle").onchange = e => {
+    s.blinkStyle = e.target.value;
+    renderBlink();
+    markPreset();
+    save({ blinkStyle: s.blinkStyle });
+  };
+  renderBlink();
+
+  for (const b of document.querySelectorAll("[data-preset]")) {
+    b.onclick = () => {
+      const values = PRESETS[b.dataset.preset];
+      Object.assign(s, values);
+      for (const [key, show] of Object.entries(shows)) {
+        $(key).value = s[key];
+        show();
+      }
+      renderBlink();
+      renderChecks();
+      markPreset();
+      save(values);
+    };
+  }
+  markPreset();
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const renderStill = () => { $("stillNote").hidden = !still.matches; };
+  still.addEventListener("change", renderStill);
+  renderStill();
+
+  // Couleur libre, en deux versions : une pour fond clair, une pour fond sombre. Tant qu'on
+  // ne touche pas à la seconde, elle est proposée automatiquement (même teinte, éclaircie
+  // si besoin). Les deux cartes de contraste servent aussi de sélecteur : les réglages
+  // modifient celle qui est enfoncée. Sélecteur maison : dans Firefox, la fenêtre de
+  // <input type="color"> peut fermer le popup avant que la couleur soit enregistrée.
+  let editing = "onLight";
+  const darkColor = () => s.customColorDark || s.customColor;
+  const editedColor = () => (editing === "onDark" ? darkColor() : s.customColor);
+  function renderChecks() {
+    if (s.customDarkAuto) {
+      const auto = FluentColor.forDark(s.customColor, s.opacity / 100);
+      if (auto !== s.customColorDark) {
+        s.customColorDark = auto;
+        save({ customColorDark: auto });
+      }
+    }
+    $("darkAuto").hidden = s.customDarkAuto;
+    for (const [name, bg, color] of [["onLight", "#ffffff", s.customColor], ["onDark", "#121212", darkColor()]]) {
+      const box = document.querySelector("." + name);
+      const ratio = FluentColor.contrast(color, bg, s.opacity / 100);
+      const ok = ratio >= 3; // seuil WCAG 1.4.11 pour un élément non textuel
+      box.classList.toggle("fail", !ok);
+      box.setAttribute("aria-pressed", name === editing);
+      const tab = document.querySelector(`.tab[data-edit=${name}]`);
+      tab.setAttribute("aria-selected", name === editing);
+      tab.querySelector("i").style.background = color;
+      box.querySelector("i").style.cssText = `background:${color};opacity:${s.opacity / 100}`;
+      // Tronqué, pas arrondi : 2,99 ne doit pas s'afficher « 3,0 ».
+      const shown = (Math.floor(ratio * 10) / 10).toLocaleString(api.i18n.getUILanguage(), { minimumFractionDigits: 1 });
+      box.querySelector("b").textContent = `${ok ? "✓" : "✗"} ${shown}:1 ${t(ok ? "contrastOk" : "contrastLow")}`;
+    }
+    $("picker").style.setProperty("--custom", editedColor());
+    document.querySelector(".swatch[value=custom]").style.setProperty("--c", s.customColor);
+  }
+  const paintTracks = () => {
+    const h = $("hue").value, sat = $("sat").value, l = $("light").value;
+    $("sat").style.setProperty("--track", `linear-gradient(to right, hsl(${h} 0% ${l}%), hsl(${h} 100% ${l}%))`);
+    $("light").style.setProperty("--track", `linear-gradient(to right, #000, hsl(${h} ${sat}% 50%), #fff)`);
+  };
+  const syncSliders = () => {
+    [$("hue").value, $("sat").value, $("light").value] = FluentColor.toHsl(editedColor());
+    paintTracks();
+  };
+  const showEdited = () => {
+    $("hex").value = editedColor();
+    syncSliders();
+  };
+  const setColor = hex => {
+    if (editing === "onDark") {
+      // Modifiée à la main : elle ne suit plus la couleur pour fond clair.
+      s.customColorDark = hex;
+      s.customDarkAuto = false;
+      save({ customColorDark: hex, customDarkAuto: false });
+    } else {
+      s.customColor = hex;
+      save({ customColor: hex });
+    }
+    renderChecks();
+  };
+  for (const id of ["hue", "sat", "light"]) {
+    $(id).oninput = () => {
+      const hex = FluentColor.toHex($("hue").value, $("sat").value, $("light").value);
+      $("hex").value = hex;
+      paintTracks();
+      setColor(hex);
+    };
+  }
+  $("hex").oninput = () => {
+    const hex = "#" + $("hex").value.trim().replace(/^#/, "").toLowerCase();
+    if (!/^#[0-9a-f]{6}$/.test(hex)) return;
+    setColor(hex);
+    syncSliders();
+  };
+  $("hex").onchange = () => { $("hex").value = editedColor(); };
+  for (const el of document.querySelectorAll("[data-edit]")) {
+    el.onclick = () => {
+      editing = el.dataset.edit;
+      showEdited();
+      renderChecks();
+    };
+  }
+  $("darkAuto").onclick = () => {
+    s.customDarkAuto = true;
+    save({ customDarkAuto: true });
+    renderChecks();
+    showEdited();
+    (editing === "onDark" ? document.querySelector(".onDark") : $("hex")).focus();
+  };
+  showEdited();
+  renderChecks();
 
   // Pastilles de couleur (curseur, puis couleur avec Verr. Maj.).
   for (const name of ["color", "capsColor"]) {
     const swatches = [...document.querySelectorAll(`input[name=${name}]`)];
     (swatches.find(r => r.value === s[name]) || swatches[0]).checked = true;
-    for (const r of swatches) r.onchange = () => r.checked && save({ [name]: r.value });
+    for (const r of swatches) {
+      r.onchange = () => {
+        if (!r.checked) return;
+        if (name === "color") $("picker").hidden = r.value !== "custom";
+        save({ [name]: r.value });
+      };
+    }
   }
+
+  $("picker").hidden = s.color !== "custom";
 
   // Verr. Maj.
   for (const key of ["caps", "capsBig"]) {
@@ -90,10 +298,21 @@ async function init() {
   }
   $("capsOptions").hidden = !s.caps;
 
+  // Import / export dans un onglet : dans Firefox, le sélecteur de fichier ferme le popup.
+  $("transfer").onclick = async () => {
+    clearTimeout(timer);
+    timer = 0;
+    const values = pending;
+    pending = {};
+    if (Object.keys(values).length) await api.storage.sync.set(values);
+    await api.tabs.create({ url: api.runtime.getURL("transfer.html") });
+    close();
+  };
+
   // Réinitialisation, après confirmation : tous les réglages, liste des sites comprise.
   const ask = on => {
     $("confirm").hidden = !on;
-    $("reset").hidden = on;
+    $("reset").hidden = $("transfer").hidden = on;
     (on ? $("no") : $("reset")).focus();
   };
   $("reset").onclick = () => ask(true);

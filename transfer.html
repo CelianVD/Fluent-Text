@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Fluent Text</title>
+<link rel="stylesheet" href="transfer.css">
+<main>
+  <h1 data-i18n="transferTitle"></h1>
+  <section>
+    <p data-i18n="transferExportHelp"></p>
+    <button type="button" id="export" data-i18n="transferExport"></button>
+  </section>
+  <section>
+    <p data-i18n="transferImportHelp"></p>
+    <button type="button" id="import" data-i18n="transferChoose"></button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <div id="confirm" hidden>
+      <p data-i18n="transferAsk"></p>
+      <button type="button" id="no" data-i18n="cancel"></button>
+      <button type="button" id="yes" data-i18n="transferReplace"></button>
+    </div>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+<script src="settings.js"></script>
+<script src="transfer.js"></script>

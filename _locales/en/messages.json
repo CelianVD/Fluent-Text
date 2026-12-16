@@ -39,7 +39,7 @@
     "message": "Glide"
   },
   "blink": {
-    "message": "Blink"
+    "message": "Blink style"
   },
   "width": {
     "message": "Thickness"
@@ -100,5 +100,116 @@
   },
   "capsBig": {
     "message": "Enlarge caret"
+  },
+  "presets": {
+    "message": "Presets"
+  },
+  "presetDiscreet": {
+    "message": "Subtle"
+  },
+  "presetFluid": {
+    "message": "Smooth"
+  },
+  "presetLively": {
+    "message": "Lively"
+  },
+  "colorCustom": {
+    "message": "Custom color"
+  },
+  "hexCode": {
+    "message": "Hex code"
+  },
+  "hue": {
+    "message": "Hue"
+  },
+  "saturation": {
+    "message": "Saturation"
+  },
+  "lightness": {
+    "message": "Lightness"
+  },
+  "onLight": {
+    "message": "On light"
+  },
+  "onDark": {
+    "message": "On dark"
+  },
+  "contrastOk": {
+    "message": "clear"
+  },
+  "contrastLow": {
+    "message": "faint"
+  },
+  "reducedMotion": {
+    "message": "Gliding is off: “reduce motion” is on."
+  },
+  "blinkStyle": {
+    "message": "Style"
+  },
+  "blinkFade": {
+    "message": "Fade"
+  },
+  "blinkSharp": {
+    "message": "Sharp"
+  },
+  "blinkBreathe": {
+    "message": "Breathe"
+  },
+  "blinkNone": {
+    "message": "None"
+  },
+  "sites": {
+    "message": "Saved sites"
+  },
+  "noSites": {
+    "message": "No sites yet."
+  },
+  "disabledOn": {
+    "message": "Disabled on"
+  },
+  "enabledOn": {
+    "message": "Enabled only on (when “Everywhere” is off)"
+  },
+  "removeSite": {
+    "message": "Remove this site"
+  },
+  "addSite": { 
+    "message": "Add a site" 
+  },
+  "transferOpen": {
+    "message": "Import / export"
+  },
+  "siteCoveredBy": {
+    "message": "Set by"
+  },
+  "transferTitle": {
+    "message": "Import / export configuration"
+  },
+  "transferExportHelp": {
+    "message": "Saves your settings and site lists to a JSON file."
+  },
+  "transferExport": {
+    "message": "Export"
+  },
+  "transferImportHelp": {
+    "message": "Replaces all your settings and site lists with those from the file."
+  },
+  "transferChoose": {
+    "message": "Choose a file…"
+  },
+  "transferAsk": {
+    "message": "Replace the current configuration with the one from this file?"
+  },
+  "transferReplace": {
+    "message": "Replace"
+  },
+  "transferDone": {
+    "message": "Configuration imported."
+  },
+  "transferInvalid": {
+    "message": "This file is not a valid Fluent Text configuration."
+  },
+  "transferFailed": {
+    "message": "Saving failed:"
   }
 }

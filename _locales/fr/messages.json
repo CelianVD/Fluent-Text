@@ -39,7 +39,7 @@
     "message": "Glissement"
   },
   "blink": {
-    "message": "Clignotement"
+    "message": "Type de clignotement"
   },
   "width": {
     "message": "Épaisseur"
@@ -100,5 +100,116 @@
   },
   "capsBig": {
     "message": "Agrandir le curseur"
+  },
+  "presets": {
+    "message": "Préréglages"
+  },
+  "presetDiscreet": {
+    "message": "Discret"
+  },
+  "presetFluid": {
+    "message": "Fluide"
+  },
+  "presetLively": {
+    "message": "Vif"
+  },
+  "colorCustom": {
+    "message": "Couleur libre"
+  },
+  "hexCode": {
+    "message": "Code hexadécimal"
+  },
+  "hue": {
+    "message": "Teinte"
+  },
+  "saturation": {
+    "message": "Saturation"
+  },
+  "lightness": {
+    "message": "Luminosité"
+  },
+  "onLight": {
+    "message": "Sur clair"
+  },
+  "onDark": {
+    "message": "Sur sombre"
+  },
+  "contrastOk": {
+    "message": "lisible"
+  },
+  "contrastLow": {
+    "message": "faible"
+  },
+  "reducedMotion": {
+    "message": "Glissement coupé : « réduire les animations » est actif."
+  },
+  "blinkStyle": {
+    "message": "Type"
+  },
+  "blinkFade": {
+    "message": "Fondu"
+  },
+  "blinkSharp": {
+    "message": "Net"
+  },
+  "blinkBreathe": {
+    "message": "Respiration"
+  },
+  "blinkNone": {
+    "message": "Aucun"
+  },
+  "sites": {
+    "message": "Sites enregistrés"
+  },
+  "noSites": {
+    "message": "Aucun site pour le moment."
+  },
+  "disabledOn": {
+    "message": "Désactivée sur"
+  },
+  "enabledOn": {
+    "message": "Activée uniquement sur (quand « Partout » est coupé)"
+  },
+  "removeSite": {
+    "message": "Retirer ce site"
+  },
+  "addSite": { 
+    "message": "Ajouter un site" 
+  },
+  "transferOpen": {
+    "message": "Importer / exporter"
+  },
+  "siteCoveredBy": {
+    "message": "Réglé par"
+  },
+  "transferTitle": {
+    "message": "Importer / exporter la configuration"
+  },
+  "transferExportHelp": {
+    "message": "Enregistre vos réglages et vos listes de sites dans un fichier JSON."
+  },
+  "transferExport": {
+    "message": "Exporter"
+  },
+  "transferImportHelp": {
+    "message": "Remplace tous vos réglages et vos listes de sites par ceux du fichier."
+  },
+  "transferChoose": {
+    "message": "Choisir un fichier…"
+  },
+  "transferAsk": {
+    "message": "Remplacer la configuration actuelle par celle de ce fichier ?"
+  },
+  "transferReplace": {
+    "message": "Remplacer"
+  },
+  "transferDone": {
+    "message": "Configuration importée."
+  },
+  "transferInvalid": {
+    "message": "Ce fichier n'est pas une configuration Fluent Text valide."
+  },
+  "transferFailed": {
+    "message": "L'enregistrement a échoué :"
   }
 }
