@@ -170,8 +170,9 @@
     const shade = name => {
       // Le texte du champ indique si le fond est sombre (sinon, on se fie au curseur natif).
       const text = getComputedStyle(source).color;
-      if (name === "custom") return settings.customColor; // telle que choisie, sur tout fond
-      return PALETTE[name][isLight(isInvisible(text) ? color : text) ? 1 : 0];
+      const dark = isLight(isInvisible(text) ? color : text);
+      if (name === "custom") return dark ? settings.customColorDark || settings.customColor : settings.customColor;
+      return PALETTE[name][dark ? 1 : 0];
     };
     // Verr. Maj. active : couleur choisie et/ou curseur agrandi.
     const alert = settings.caps && caps;

@@ -39,5 +39,17 @@
     return [Math.round((h * 60 + 360) % 360), Math.round(s * 100), Math.round(l * 100)];
   }
 
-  globalThis.FluentColor = { contrast, toHex, toHsl };
+  // Version proposée pour un fond sombre : même teinte, éclaircie seulement si le contraste
+  // est insuffisant (4,5:1 visé, au-delà du minimum de 3:1 exigé pour un élément graphique).
+  function forDark(hex, alpha = 1, background = "#121212", target = 4.5) {
+    if (contrast(hex, background, alpha) >= target) return hex;
+    const [h, s, l0] = toHsl(hex);
+    for (let l = l0 + 1; l <= 90; l++) {
+      const candidate = toHex(h, s, l);
+      if (contrast(candidate, background, alpha) >= target) return candidate;
+    }
+    return toHex(h, s, Math.max(l0, 90));
+  }
+
+  globalThis.FluentColor = { contrast, toHex, toHsl, forDark };
 })();

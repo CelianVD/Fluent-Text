@@ -25,7 +25,8 @@
   };
 
   const DEFAULTS = {
-    enabled: true, color: "auto", customColor: "#8b5cf6", blinkStyle: "fade",
+    enabled: true, color: "auto", customColor: "#8b5cf6", customColorDark: null, customDarkAuto: true,
+    blinkStyle: "fade",
     caps: false, capsColor: "red", capsBig: true,
     disabledSites: [], enabledSites: []
   };
@@ -37,6 +38,9 @@
     if (!COLORS.includes(s.color)) s.color = "auto";
     if (!CAPS_COLORS.includes(s.capsColor)) s.capsColor = "red";
     if (!/^#[0-9a-f]{6}$/i.test(s.customColor)) s.customColor = DEFAULTS.customColor;
+    // Version pour fond sombre : absente (null) tant que le popup ne l'a pas calculée.
+    if (!/^#[0-9a-f]{6}$/i.test(s.customColorDark)) s.customColorDark = null;
+    s.customDarkAuto = s.customDarkAuto !== false;
     if (!BLINK_STYLES.includes(s.blinkStyle)) s.blinkStyle = "fade";
     s.caps = s.caps === true;
     s.capsBig = s.capsBig !== false;

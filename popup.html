@@ -37,9 +37,10 @@
     <input type="range" id="sat" class="hsl" max="100" data-i18n-label="saturation">
     <input type="range" id="light" class="hsl" max="100" data-i18n-label="lightness">
     <div class="checks" aria-live="polite">
-      <div class="check onLight"><i></i><span data-i18n="onLight"></span><b></b></div>
-      <div class="check onDark"><i></i><span data-i18n="onDark"></span><b></b></div>
+      <button type="button" class="check onLight"><i></i><span data-i18n="onLight"></span><b></b></button>
+      <button type="button" class="check onDark"><i></i><span data-i18n="onDark"></span><b></b></button>
     </div>
+    <button type="button" id="darkAuto" hidden data-i18n="colorAuto"></button>
   </div>
   <label class="slider"><span data-i18n="speed"></span><b id="speedValue"></b><input type="range" id="speed"></label>
   <small class="note" id="stillNote" data-i18n="reducedMotion" hidden></small>

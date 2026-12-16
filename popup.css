@@ -87,6 +87,9 @@ input[type=range].hsl { margin-top: 4px; background-image: var(--track); backgro
 #hue { --track: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
 .checks { display: flex; gap: 6px; margin-top: 6px; }
 .check { flex: 1; display: grid; grid-template-columns: auto 1fr; column-gap: 7px; align-items: center; padding: 7px 8px; border-radius: 10px; border: 1px solid #8884; font-size: 11px; }
+button.check { appearance: none; font: 11px system-ui, sans-serif; text-align: left; cursor: pointer; }
+.check[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#darkAuto { appearance: none; display: block; margin: 6px 0 0 auto; border: 0; border-radius: 99px; padding: 5px 12px; font: 11px system-ui, sans-serif; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); cursor: pointer; }
 .check i { grid-row: span 2; width: 2px; height: 24px; }
 .check b { font-weight: 600; white-space: nowrap; }
 .onLight { background: #fff; color: #14151a; }

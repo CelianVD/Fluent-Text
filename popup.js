@@ -156,20 +156,35 @@ async function init() {
   still.addEventListener("change", renderStill);
   renderStill();
 
-  // Couleur libre. Sélecteur maison : dans Firefox, la fenêtre de <input type="color">
-  // peut fermer le popup avant que la couleur soit enregistrée.
+  // Couleur libre, en deux versions : une pour fond clair, une pour fond sombre. Tant qu'on
+  // ne touche pas à la seconde, elle est proposée automatiquement (même teinte, éclaircie
+  // si besoin). Les deux cartes de contraste servent aussi de sélecteur : les réglages
+  // modifient celle qui est enfoncée. Sélecteur maison : dans Firefox, la fenêtre de
+  // <input type="color"> peut fermer le popup avant que la couleur soit enregistrée.
+  let editing = "onLight";
+  const darkColor = () => s.customColorDark || s.customColor;
+  const editedColor = () => (editing === "onDark" ? darkColor() : s.customColor);
   function renderChecks() {
-    for (const [name, bg] of [["onLight", "#ffffff"], ["onDark", "#121212"]]) {
+    if (s.customDarkAuto) {
+      const auto = FluentColor.forDark(s.customColor, s.opacity / 100);
+      if (auto !== s.customColorDark) {
+        s.customColorDark = auto;
+        save({ customColorDark: auto });
+      }
+    }
+    $("darkAuto").hidden = s.customDarkAuto;
+    for (const [name, bg, color] of [["onLight", "#ffffff", s.customColor], ["onDark", "#121212", darkColor()]]) {
       const box = document.querySelector("." + name);
-      const ratio = FluentColor.contrast(s.customColor, bg, s.opacity / 100);
+      const ratio = FluentColor.contrast(color, bg, s.opacity / 100);
       const ok = ratio >= 3; // seuil WCAG 1.4.11 pour un élément non textuel
       box.classList.toggle("fail", !ok);
-      box.querySelector("i").style.cssText = `background:${s.customColor};opacity:${s.opacity / 100}`;
+      box.setAttribute("aria-pressed", name === editing);
+      box.querySelector("i").style.cssText = `background:${color};opacity:${s.opacity / 100}`;
       // Tronqué, pas arrondi : 2,99 ne doit pas s'afficher « 3,0 ».
       const shown = (Math.floor(ratio * 10) / 10).toLocaleString(api.i18n.getUILanguage(), { minimumFractionDigits: 1 });
       box.querySelector("b").textContent = `${ok ? "✓" : "✗"} ${shown}:1 ${t(ok ? "contrastOk" : "contrastLow")}`;
     }
-    $("picker").style.setProperty("--custom", s.customColor);
+    $("picker").style.setProperty("--custom", editedColor());
     document.querySelector(".swatch[value=custom]").style.setProperty("--c", s.customColor);
   }
   const paintTracks = () => {
@@ -178,13 +193,24 @@ async function init() {
     $("light").style.setProperty("--track", `linear-gradient(to right, #000, hsl(${h} ${sat}% 50%), #fff)`);
   };
   const syncSliders = () => {
-    [$("hue").value, $("sat").value, $("light").value] = FluentColor.toHsl(s.customColor);
+    [$("hue").value, $("sat").value, $("light").value] = FluentColor.toHsl(editedColor());
     paintTracks();
   };
+  const showEdited = () => {
+    $("hex").value = editedColor();
+    syncSliders();
+  };
   const setColor = hex => {
-    s.customColor = hex;
+    if (editing === "onDark") {
+      // Modifiée à la main : elle ne suit plus la couleur pour fond clair.
+      s.customColorDark = hex;
+      s.customDarkAuto = false;
+      save({ customColorDark: hex, customDarkAuto: false });
+    } else {
+      s.customColor = hex;
+      save({ customColor: hex });
+    }
     renderChecks();
-    save({ customColor: hex });
   };
   for (const id of ["hue", "sat", "light"]) {
     $(id).oninput = () => {
@@ -200,9 +226,22 @@ async function init() {
     setColor(hex);
     syncSliders();
   };
-  $("hex").onchange = () => { $("hex").value = s.customColor; };
-  $("hex").value = s.customColor;
-  syncSliders();
+  $("hex").onchange = () => { $("hex").value = editedColor(); };
+  for (const name of ["onLight", "onDark"]) {
+    document.querySelector("." + name).onclick = () => {
+      editing = name;
+      showEdited();
+      renderChecks();
+    };
+  }
+  $("darkAuto").onclick = () => {
+    s.customDarkAuto = true;
+    save({ customDarkAuto: true });
+    renderChecks();
+    showEdited();
+    (editing === "onDark" ? document.querySelector(".onDark") : $("hex")).focus();
+  };
+  showEdited();
   renderChecks();
 
   // Pastilles de couleur (curseur, puis couleur avec Verr. Maj.).
