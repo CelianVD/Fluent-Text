@@ -1,13 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "Fluent Text",
-  "version": "1.11",
-  "description": "Un curseur de saisie qui glisse et clignote en douceur.",
-  "permissions": ["storage", "activeTab"],
+  "name": "__MSG_extName__",
+  "version": "1.12",
+  "description": "__MSG_extDescription__",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "settings.js",
+        "measure.js",
+        "content.js"
+      ],
       "all_frames": true,
       "match_about_blank": true,
       "run_at": "document_idle"
@@ -19,11 +28,16 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "fluent-text@local",
-      "data_collection_permissions": { "required": ["none"] }
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Fluent Text"
-  }
+    "default_title": "__MSG_extName__"
+  },
+  "default_locale": "en"
 }

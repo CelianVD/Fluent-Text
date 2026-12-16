@@ -1,0 +1,71 @@
+{
+  "extName": {
+    "message": "Fluent Text"
+  },
+  "extDescription": {
+    "message": "A text caret that glides and blinks smoothly."
+  },
+  "everywhere": {
+    "message": "Everywhere"
+  },
+  "thisSite": {
+    "message": "This site"
+  },
+  "thisSiteUnavailable": {
+    "message": "This site (unavailable)"
+  },
+  "color": {
+    "message": "Color"
+  },
+  "colorAuto": {
+    "message": "Automatic (black or white)"
+  },
+  "colorBlue": {
+    "message": "Blue"
+  },
+  "colorPink": {
+    "message": "Pink"
+  },
+  "colorRed": {
+    "message": "Red"
+  },
+  "colorGreen": {
+    "message": "Green"
+  },
+  "colorYellow": {
+    "message": "Yellow"
+  },
+  "speed": {
+    "message": "Glide"
+  },
+  "blink": {
+    "message": "Blink"
+  },
+  "width": {
+    "message": "Thickness"
+  },
+  "height": {
+    "message": "Height"
+  },
+  "opacity": {
+    "message": "Opacity"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetAsk": {
+    "message": "Reset everything?"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "confirm": {
+    "message": "Confirm"
+  },
+  "previewOne": {
+    "message": "The caret glides smoothly…"
+  },
+  "previewTwo": {
+    "message": "Try moving the sliders!"
+  }
+}

@@ -1,13 +1,11 @@
 (() => {
   "use strict";
+  const { api, DEFAULTS, sanitize, load } = FluentSettings;
+  const { fieldRect, richRect } = FluentMeasure;
   const TYPES = ["text", "search", "url", "tel", ""];
-  const COPIED = ["direction", "boxSizing", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
-    "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "fontStyle", "fontVariant",
-    "fontWeight", "fontStretch", "fontSize", "fontFamily", "lineHeight", "textAlign", "textTransform",
-    "textIndent", "letterSpacing", "wordSpacing", "tabSize", "overflowWrap", "wordBreak"];
 
-  let settings = { enabled: true, speed: 80, blink: 1100, width: 1.5, height: 90, opacity: 80, color: "auto", disabledSites: [] };
-  let host, caret, blink, mirror, morph;
+  let settings = sanitize({ ...DEFAULTS });
+  let host, caret, blink, morph;
   let fromNative = false; // au retour d'un mouvement, on part de l'aspect du curseur natif
   const MORPH = 160;
   let typedAt = -1000; // un défilement provoqué par la frappe ne doit pas faire basculer
@@ -15,7 +13,7 @@
   // Masquage temporaire : renouvelé à chaque image. Si l'extension est retirée ou
   // désactivée, il expire tout seul et le curseur d'origine revient.
   let hideNative = null, showFake = null;
-  const LEASE = 500;
+  const LEASE = 600;
   let snapUntil = 0; // jusqu'à cet instant, le curseur se place sans glisser
   let quietUntil = 0; // jusqu'à cet instant, la page bouge : curseur natif seul
   let origin = ""; // position du champ et de son contenu : si elle change, on ne glisse pas
@@ -23,8 +21,13 @@
   const BOUNCE = 250; // en bout de page seulement : couvre le rebond élastique (macOS)
   let restyle = false; // un réglage a changé : on réapplique le style sans repartir de zéro
 
+  // Le suivi n'a pas besoin de tourner à chaque image : on mesure sur événement (frappe,
+  // sélection, défilement, redimensionnement), pendant un court instant d'activité, puis
+  // à intervalle lent pour rattraper les changements que la page fait sans prévenir.
+  const IDLE_POLL = 200;
+  let busyUntil = 0, poll = 0, resizer = null;
+
   const SENSITIVE = /\b(cc-|one-time-code|current-password|new-password)/i;
-  const LIMITS = { speed: [30, 200, 80], blink: [500, 2000, 1100], width: [1, 3, 1.5], height: [60, 100, 90], opacity: [30, 100, 80] };
 
   // Couleurs système d'Apple : [version claire, version pour fond sombre].
   const PALETTE = {
@@ -37,16 +40,6 @@
     const n = color.match(/[\d.]+/g);
     if (!n || n.length < 3 || !color.startsWith("rgb")) return false;
     return (0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2]) / 255 > 0.6;
-  }
-
-  // Les valeurs du stockage ne sont jamais utilisées sans contrôle.
-  function sanitize(s) {
-    if (s.color !== "auto" && !(s.color in PALETTE)) s.color = "auto";
-    for (const [key, [min, max, fallback]] of Object.entries(LIMITS)) {
-      s[key] = Number.isFinite(s[key]) ? Math.min(max, Math.max(min, s[key])) : fallback;
-    }
-    if (!Array.isArray(s.disabledSites)) s.disabledSites = [];
-    return s;
   }
 
   // Les iframes suivent le réglage du site affiché dans l'onglet.
@@ -88,74 +81,6 @@
     return null;
   }
 
-  // Position dans un input/textarea : on recopie le texte dans un bloc invisible identique.
-  function fieldRect(el) {
-    if (el.selectionStart !== el.selectionEnd) return null;
-    const style = getComputedStyle(el);
-    const box = el.getBoundingClientRect();
-    const multi = el instanceof HTMLTextAreaElement;
-    if (!mirror) mirror = document.createElement("div");
-    mirror.textContent = "";
-    for (const p of COPIED) mirror.style[p] = style[p];
-    const border = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
-    // clientWidth exclut la barre de défilement.
-    const width = multi ? el.clientWidth + border : el.offsetWidth;
-    Object.assign(mirror.style, {
-      position: "fixed", left: "0", top: "0", visibility: "hidden", overflow: "hidden",
-      boxSizing: "border-box", borderStyle: "solid", width: width + "px", height: "auto",
-      whiteSpace: multi ? "pre-wrap" : "pre"
-    });
-    const marker = document.createElement("span");
-    marker.textContent = "​";
-    mirror.append(el.value.slice(0, el.selectionStart), marker, el.value.slice(el.selectionStart) || " ");
-    caret.parentNode.append(mirror);
-    const m = mirror.getBoundingClientRect();
-    const s = marker.getBoundingClientRect();
-    mirror.remove();
-
-    const scaleX = el.offsetWidth ? box.width / el.offsetWidth : 1;
-    const scaleY = el.offsetHeight ? box.height / el.offsetHeight : 1;
-    let x = s.left - m.left - el.scrollLeft;
-    let y = s.top - m.top - el.scrollTop;
-    // Un input centre son texte verticalement.
-    if (!multi) y = (el.offsetHeight - s.height) / 2;
-    return clip({ x: box.left + x * scaleX, y: box.top + y * scaleY, h: s.height * scaleY }, box);
-  }
-
-  // Position dans un éditeur riche : on interroge la sélection.
-  function richRect(el) {
-    const root = el.getRootNode();
-    const sel = (root.getSelection ? root : document).getSelection();
-    if (!sel || !sel.rangeCount || !sel.isCollapsed || !el.contains(sel.anchorNode)) return null;
-    const range = sel.getRangeAt(0);
-    let r = range.getClientRects()[0];
-    if (!r || !r.height) {
-      // Ligne vide : on se base sur l'élément qui contient le curseur.
-      let node = range.startContainer;
-      if (node.nodeType === 1 && node.childNodes[range.startOffset]?.nodeType === 1) {
-        node = node.childNodes[range.startOffset];
-        // Éditeur vidé : on descend jusqu'à la ligne réelle (paragraphe, span, br).
-        while (node.firstElementChild) node = node.firstElementChild;
-      }
-      if (node.nodeType !== 1) node = node.parentElement;
-      const b = node.getBoundingClientRect();
-      const st = getComputedStyle(node);
-      const size = parseFloat(st.fontSize) * 1.2;
-      const line = node.nodeName === "BR" ? b.height : parseFloat(st.lineHeight) || size;
-      const left = node.nodeName === "BR" ? b.left : b.left + parseFloat(st.paddingLeft) + parseFloat(st.borderLeftWidth);
-      const top = node.nodeName === "BR" ? b.top : b.top + parseFloat(st.paddingTop) + parseFloat(st.borderTopWidth);
-      r = { left, top: top + Math.max(0, (line - size) / 2), height: Math.min(line, size) };
-    }
-    return clip({ x: r.left, y: r.top, h: r.height }, el.getBoundingClientRect());
-  }
-
-  // Masque le curseur quand il sort de la zone visible du champ.
-  function clip(pos, box) {
-    const middle = pos.y + pos.h / 2;
-    if (pos.x < box.left - 1 || pos.x > box.right + 1 || middle < box.top || middle > box.bottom) return null;
-    return pos;
-  }
-
   // La couleur que le navigateur donnerait à son propre curseur. Beaucoup de champs
   // ont un texte transparent (coloration par-dessus) avec un curseur bien visible.
   function nativeColor(el) {
@@ -188,16 +113,27 @@
     last = "";
   }
 
-  // Boucle active uniquement pendant qu'un champ a le focus : suit défilement, zoom, animations.
-  function tick() {
+  // Demande une mesure à la prochaine image, et des mesures à chaque image pendant `ms`.
+  function wake(ms = 250) {
+    busyUntil = Math.max(busyUntil, performance.now() + ms);
+    if (!frame && target) frame = requestAnimationFrame(loop);
+  }
+
+  function loop() {
+    frame = 0;
     if (!target) return;
+    tick();
+    if (target && performance.now() < busyUntil) frame = requestAnimationFrame(loop);
+  }
+
+  // Une mesure : place le curseur sur celui du champ qui a le focus.
+  function tick() {
     if (!target.isConnected) return detach();
-    frame = requestAnimationFrame(tick);
     if (!document.hasFocus()) return hideCaret();
     const rich = !("selectionStart" in target);
     // Pendant un défilement, seul le curseur natif reste exactement collé au texte.
     if (performance.now() < quietUntil) return;
-    const pos = rich ? richRect(target) : fieldRect(target);
+    const pos = rich ? richRect(target) : fieldRect(target, caret.parentNode);
     if (!pos) return hideCaret();
 
     const moved = [pos.x, pos.y, pos.h].map(n => n.toFixed(1)).join();
@@ -263,11 +199,18 @@
     document.documentElement.append(host);
     if (host.popover) host.showPopover();
     target = el;
-    tick();
+    resizer = new ResizeObserver(() => wake(300));
+    resizer.observe(el);
+    poll = setInterval(() => wake(0), IDLE_POLL);
+    wake(400); // laisse la page se réorganiser
   }
 
   function detach() {
     cancelAnimationFrame(frame);
+    clearInterval(poll);
+    resizer?.disconnect();
+    resizer = null;
+    frame = 0;
     target = null;
     hideCaret();
     host?.remove();
@@ -290,7 +233,7 @@
     // Frappe : le curseur suit directement. Champ immobile (fenêtre superposée,
     // en-tête fixe) : rien à faire.
     const inside = node !== target && target.contains(node);
-    if (performance.now() - typedAt < 100 || !inside && place() === origin) return;
+    if (performance.now() - typedAt < 100 || !inside && place() === origin) return wake(100);
     pause(SETTLE);
   }
 
@@ -298,6 +241,7 @@
     quietUntil = Math.max(quietUntil, performance.now() + ms);
     fromNative = true;
     hideCaret();
+    wake(ms + 60); // une mesure juste après la fin de la pause
   }
 
   // En bout de page, le rebond déplace le contenu sans émettre de "scroll" : on se
@@ -324,7 +268,7 @@
   }
 
   // Frappe ou clic : l'utilisateur est revenu, on reprend sans attendre.
-  const resume = () => { quietUntil = 0; };
+  const resume = () => { quietUntil = 0; wake(); };
   const typing = () => { typedAt = performance.now(); resume(); };
 
   // activeElement traverse les shadow DOM ouverts.
@@ -359,16 +303,21 @@
 
   document.addEventListener("focusin", refresh, true);
   document.addEventListener("focusout", () => setTimeout(refresh), true);
-  document.addEventListener("selectionchange", () => { if (!target) refresh(); });
+  document.addEventListener("selectionchange", () => { if (!target) refresh(); else wake(); });
+  for (const type of ["keyup", "input", "compositionupdate", "pointerup"]) {
+    document.addEventListener(type, () => wake(), true);
+  }
+  for (const type of ["resize", "focus", "blur"]) window.addEventListener(type, () => wake(300));
 
-  browser.storage.local.get(settings).then(s => { settings = sanitize(s); refresh(); });
-  browser.storage.onChanged.addListener(changes => {
+  load().then(s => { settings = s; refresh(); }).catch(() => refresh());
+  api.storage.onChanged.addListener((changes, area) => {
+    if (area !== "sync") return;
     const wasActive = active();
-    for (const k in changes) settings[k] = changes[k].newValue;
+    for (const k in changes) if (k in DEFAULTS) settings[k] = changes[k].newValue ?? DEFAULTS[k];
     sanitize(settings);
     // Activation modifiée : on repart de zéro. Sinon (épaisseur, vitesse, etc.),
     // le curseur reste en place et prend les nouveaux réglages en direct.
     if (active() !== wasActive || !target) { detach(); refresh(); }
-    else restyle = true;
+    else { restyle = true; wake(); }
   });
 })();

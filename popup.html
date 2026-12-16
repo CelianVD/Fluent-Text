@@ -4,29 +4,40 @@
 <header><h1>Fluent Text</h1><span class="logo"></span></header>
 
 <section>
-  <label class="row">Partout<input type="checkbox" role="switch" id="enabled"></label>
-  <label class="row"><span id="siteLabel">Ce site</span><input type="checkbox" role="switch" id="site"></label>
+  <label class="row"><span data-i18n="everywhere"></span><input type="checkbox" role="switch" id="enabled"></label>
+  <label class="row"><span id="siteLabel" data-i18n="thisSite"></span><input type="checkbox" role="switch" id="site"></label>
 </section>
 
 <section>
   <input type="text" id="preview" value="" spellcheck="false">
-  <div class="colors" role="radiogroup" aria-label="Couleur du curseur">
-    <span>Couleur</span>
+  <div class="colors" role="radiogroup" data-i18n-aria="color">
+    <span data-i18n="color"></span>
     <div class="swatches">
-      <input type="radio" name="color" value="auto" class="swatch" aria-label="Automatique (noir ou blanc)" title="Automatique">
-      <input type="radio" name="color" value="blue" class="swatch" aria-label="Bleu" title="Bleu">
-      <input type="radio" name="color" value="pink" class="swatch" aria-label="Rose" title="Rose">
-      <input type="radio" name="color" value="red" class="swatch" aria-label="Rouge" title="Rouge">
-      <input type="radio" name="color" value="green" class="swatch" aria-label="Vert" title="Vert">
-      <input type="radio" name="color" value="yellow" class="swatch" aria-label="Jaune" title="Jaune">
+      <input type="radio" name="color" value="auto" class="swatch" data-i18n-label="colorAuto">
+      <input type="radio" name="color" value="blue" class="swatch" data-i18n-label="colorBlue">
+      <input type="radio" name="color" value="pink" class="swatch" data-i18n-label="colorPink">
+      <input type="radio" name="color" value="red" class="swatch" data-i18n-label="colorRed">
+      <input type="radio" name="color" value="green" class="swatch" data-i18n-label="colorGreen">
+      <input type="radio" name="color" value="yellow" class="swatch" data-i18n-label="colorYellow">
     </div>
   </div>
-  <label class="slider">Glissement <b id="speedValue"></b><input type="range" id="speed" min="30" max="200" step="10"></label>
-  <label class="slider">Clignotement <b id="blinkValue"></b><input type="range" id="blink" min="500" max="2000" step="100"></label>
-  <label class="slider">Épaisseur <b id="widthValue"></b><input type="range" id="width" min="1" max="3" step="0.5"></label>
-  <label class="slider">Hauteur <b id="heightValue"></b><input type="range" id="height" min="60" max="100" step="5"></label>
-  <label class="slider">Opacité <b id="opacityValue"></b><input type="range" id="opacity" min="30" max="100" step="5"></label>
+  <label class="slider"><span data-i18n="speed"></span><b id="speedValue"></b><input type="range" id="speed"></label>
+  <label class="slider"><span data-i18n="blink"></span><b id="blinkValue"></b><input type="range" id="blink"></label>
+  <label class="slider"><span data-i18n="width"></span><b id="widthValue"></b><input type="range" id="width"></label>
+  <label class="slider"><span data-i18n="height"></span><b id="heightValue"></b><input type="range" id="height"></label>
+  <label class="slider"><span data-i18n="opacity"></span><b id="opacityValue"></b><input type="range" id="opacity"></label>
 </section>
 
+<footer>
+  <button type="button" id="reset" data-i18n="reset"></button>
+  <span id="confirm" hidden>
+    <span data-i18n="resetAsk"></span>
+    <button type="button" id="no" data-i18n="cancel"></button>
+    <button type="button" id="yes" class="danger" data-i18n="confirm"></button>
+  </span>
+</footer>
+
+<script src="settings.js"></script>
+<script src="measure.js"></script>
 <script src="popup.js"></script>
 <script src="content.js"></script>

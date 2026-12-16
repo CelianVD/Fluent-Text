@@ -1,16 +1,45 @@
+const { api, LIMITS, load } = FluentSettings;
 const $ = id => document.getElementById(id);
-const save = values => browser.storage.local.set(values);
+const t = key => api.i18n.getMessage(key);
+
+// storage.sync limite le nombre d'écritures par minute : pendant qu'on fait glisser un
+// curseur, on regroupe les changements et on n'écrit qu'une fois toutes les 600 ms.
+let pending = {}, timer = 0, lastWrite = 0;
+const WRITE_EVERY = 600;
+function flush() {
+  clearTimeout(timer);
+  timer = 0;
+  const values = pending;
+  pending = {};
+  if (!Object.keys(values).length) return;
+  lastWrite = Date.now();
+  api.storage.sync.set(values);
+}
+function save(values) {
+  Object.assign(pending, values);
+  if (!timer) timer = setTimeout(flush, Math.max(0, lastWrite + WRITE_EVERY - Date.now()));
+}
+addEventListener("pagehide", flush);
+
+// Traduction de l'interface.
+document.documentElement.lang = api.i18n.getUILanguage();
+for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+for (const el of document.querySelectorAll("[data-i18n-label]")) {
+  el.setAttribute("aria-label", t(el.dataset.i18nLabel));
+  el.title = t(el.dataset.i18nLabel);
+}
+for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
 
 async function init() {
-  const s = await browser.storage.local.get({ enabled: true, speed: 80, blink: 1100, width: 1.5, height: 90, opacity: 80, color: "auto", disabledSites: [] });
-  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  const s = await load();
+  const [tab] = await api.tabs.query({ active: true, currentWindow: true });
   let site = "";
   try { site = new URL(tab.url).hostname; } catch (e) { /* page sans adresse lisible */ }
 
   $("enabled").checked = s.enabled;
   $("site").checked = !s.disabledSites.includes(site);
   $("site").disabled = !s.enabled || !site;
-  $("siteLabel").textContent = site || "Ce site (indisponible)";
+  $("siteLabel").textContent = site || t("thisSiteUnavailable");
 
   $("enabled").onchange = e => {
     $("site").disabled = !e.target.checked || !site;
@@ -24,6 +53,8 @@ async function init() {
 
   for (const [key, unit] of [["speed", " ms"], ["blink", " ms"], ["width", " px"], ["height", " %"], ["opacity", " %"]]) {
     const input = $(key);
+    const [min, max, step] = LIMITS[key];
+    Object.assign(input, { min, max, step });
     const show = () => {
       $(key + "Value").textContent = input.value + unit;
       input.style.setProperty("--fill", (input.value - input.min) / (input.max - input.min) * 100 + "%");
@@ -38,12 +69,28 @@ async function init() {
   current.checked = true;
   for (const r of swatches) r.onchange = () => r.checked && save({ color: r.value });
 
+  // Réinitialisation, après confirmation : tous les réglages, liste des sites comprise.
+  const ask = on => {
+    $("confirm").hidden = !on;
+    $("reset").hidden = on;
+    (on ? $("no") : $("reset")).focus();
+  };
+  $("reset").onclick = () => ask(true);
+  $("no").onclick = () => ask(false);
+  $("yes").onclick = async () => {
+    clearTimeout(timer);
+    timer = 0;
+    pending = {};
+    await api.storage.sync.clear();
+    location.reload();
+  };
+
   // Aperçu en direct : le texte s'écrit tout seul, puis s'efface, en boucle. Les réglages
   // s'appliquent au curseur pendant la frappe, sans que l'animation reparte du début.
   // Si on clique dans le champ pour écrire soi-même, la frappe automatique s'arrête ;
   // elle reprend dès qu'on retouche à un réglage.
   const preview = $("preview");
-  const PHRASES = ["Le curseur glisse en douceur…", "Essayez de régler les curseurs !"];
+  const PHRASES = [t("previewOne"), t("previewTwo")];
   let auto = true;
   let run = 0; // numéro de la boucle en cours : une seule tourne à la fois
   const sleep = ms => new Promise(r => setTimeout(r, ms));

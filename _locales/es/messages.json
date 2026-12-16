@@ -1,0 +1,71 @@
+{
+  "extName": {
+    "message": "Fluent Text"
+  },
+  "extDescription": {
+    "message": "Un cursor de escritura que se desliza y parpadea con suavidad."
+  },
+  "everywhere": {
+    "message": "En todas partes"
+  },
+  "thisSite": {
+    "message": "Este sitio"
+  },
+  "thisSiteUnavailable": {
+    "message": "Este sitio (no disponible)"
+  },
+  "color": {
+    "message": "Color"
+  },
+  "colorAuto": {
+    "message": "Automático (negro o blanco)"
+  },
+  "colorBlue": {
+    "message": "Azul"
+  },
+  "colorPink": {
+    "message": "Rosa"
+  },
+  "colorRed": {
+    "message": "Rojo"
+  },
+  "colorGreen": {
+    "message": "Verde"
+  },
+  "colorYellow": {
+    "message": "Amarillo"
+  },
+  "speed": {
+    "message": "Deslizamiento"
+  },
+  "blink": {
+    "message": "Parpadeo"
+  },
+  "width": {
+    "message": "Grosor"
+  },
+  "height": {
+    "message": "Altura"
+  },
+  "opacity": {
+    "message": "Opacidad"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "resetAsk": {
+    "message": "¿Restablecer todo?"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "confirm": {
+    "message": "Confirmar"
+  },
+  "previewOne": {
+    "message": "El cursor se desliza con suavidad…"
+  },
+  "previewTwo": {
+    "message": "¡Prueba a mover los controles!"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "extName": {
+    "message": "Fluent Text"
+  },
+  "extDescription": {
+    "message": "Un curseur de saisie qui glisse et clignote en douceur."
+  },
+  "everywhere": {
+    "message": "Partout"
+  },
+  "thisSite": {
+    "message": "Ce site"
+  },
+  "thisSiteUnavailable": {
+    "message": "Ce site (indisponible)"
+  },
+  "color": {
+    "message": "Couleur"
+  },
+  "colorAuto": {
+    "message": "Automatique (noir ou blanc)"
+  },
+  "colorBlue": {
+    "message": "Bleu"
+  },
+  "colorPink": {
+    "message": "Rose"
+  },
+  "colorRed": {
+    "message": "Rouge"
+  },
+  "colorGreen": {
+    "message": "Vert"
+  },
+  "colorYellow": {
+    "message": "Jaune"
+  },
+  "speed": {
+    "message": "Glissement"
+  },
+  "blink": {
+    "message": "Clignotement"
+  },
+  "width": {
+    "message": "Épaisseur"
+  },
+  "height": {
+    "message": "Hauteur"
+  },
+  "opacity": {
+    "message": "Opacité"
+  },
+  "reset": {
+    "message": "Réinitialiser"
+  },
+  "resetAsk": {
+    "message": "Tout réinitialiser ?"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "confirm": {
+    "message": "Confirmer"
+  },
+  "previewOne": {
+    "message": "Le curseur glisse en douceur…"
+  },
+  "previewTwo": {
+    "message": "Essayez de régler les curseurs !"
+  }
+}
