@@ -1,0 +1,36 @@
+name: Publier sur Firefox (AMO)
+# Ne se lance que lorsqu'une release GitHub est publiée (pas pour les préversions).
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Vérifier que le tag correspond à la version du manifest
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          if [ "${TAG#v}" != "$VERSION" ]; then
+            echo "Le tag ($TAG) ne correspond pas à la version du manifest ($VERSION)."
+            exit 1
+          fi
+
+      - name: Vérifier l'extension
+        run: npx --yes web-ext lint --ignore-files ".github/**" "README.md" "LICENSE"
+
+      - name: Envoyer à AMO
+        run: >
+          npx --yes web-ext sign
+          --channel=listed
+          --approval-timeout=0
+          --ignore-files ".github/**" "README.md" "LICENSE"
+          --api-key="${{ secrets.AMO_JWT_ISSUER }}"
+          --api-secret="${{ secrets.AMO_JWT_SECRET }}"

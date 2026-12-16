@@ -1,0 +1,15 @@
+name: Vérification
+# Contrôle l'extension à chaque PR et à chaque push sur main. Ne publie rien.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npx --yes web-ext lint --ignore-files ".github/**" "README.md" "LICENSE"
