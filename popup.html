@@ -32,7 +32,7 @@
     </div>
   </div>
   <div id="picker" hidden>
-    <details open>
+    <details>
       <summary data-i18n="colorCustom"></summary>
       <div class="tabs" role="tablist" data-i18n-aria="color">
         <button type="button" role="tab" class="tab" data-edit="onLight"><i></i><span data-i18n="onLight"></span></button>
@@ -87,7 +87,7 @@
   <details id="sites">
     <summary><span data-i18n="sites"></span><b id="siteCount"></b></summary>
     <div class="add">
-      <input type="text" id="newSite" placeholder="example.com" spellcheck="false" autocomplete="off" data-i18n-label="addSite">
+      <input type="text" id="newSite" placeholder="example.com, *.example.com" spellcheck="false" autocomplete="off" data-i18n-label="addSite">
       <button type="button" id="addSite" data-i18n-label="addSite">+</button>
     </div>
     <p id="noSites" data-i18n="noSites"></p>
@@ -97,6 +97,7 @@
 </section>
 
 <footer>
+  <button type="button" id="transfer" data-i18n="transferOpen"></button>
   <button type="button" id="reset" data-i18n="reset"></button>
   <span id="confirm" hidden>
     <span data-i18n="resetAsk"></span>

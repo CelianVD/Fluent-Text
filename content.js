@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { api, DEFAULTS, sanitize, load } = FluentSettings;
+  const { api, DEFAULTS, sanitize, load, matchSite } = FluentSettings;
   const { fieldRect, richRect } = FluentMeasure;
   const TYPES = ["text", "search", "url", "tel", ""];
 
@@ -59,7 +59,8 @@
   // Activée partout sauf sur les sites listés, ou désactivée partout sauf sur les sites listés.
   function active() {
     const site = siteName();
-    return settings.enabled ? !settings.disabledSites.includes(site) : settings.enabledSites.includes(site);
+    const listed = rules => rules.some(rule => matchSite(rule, site));
+    return settings.enabled ? !listed(settings.disabledSites) : listed(settings.enabledSites);
   }
 
   function build() {

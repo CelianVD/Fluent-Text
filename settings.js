@@ -55,6 +55,26 @@
     return s;
   }
 
+  // Règles de sites : « example.com » vaut aussi pour « www.example.com » (et inversement),
+  // « *.example.com » vaut pour le domaine et tous ses sous-domaines.
+  const bare = host => host.replace(/^www\./, "");
+  const sameSite = (a, b) => bare(a) === bare(b);
+  function matchSite(rule, host) {
+    if (!rule.startsWith("*.")) return sameSite(rule, host);
+    const base = bare(rule.slice(2));
+    return host === base || host.endsWith("." + base);
+  }
+  // Adresse complète, nom de domaine ou « *.domaine » → règle propre, ou "" si invalide.
+  function parseSite(text) {
+    text = text.trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
+    const wild = text.startsWith("*.");
+    if (wild) text = text.slice(2);
+    let host = "";
+    try { host = new URL("https://" + text).hostname; } catch (e) { return ""; }
+    if (!host || /[*%]/.test(host)) return "";
+    return wild ? "*." + bare(host) : host;
+  }
+
   // Les réglages vivent dans storage.sync (partagés entre appareils). Ceux des versions
   // précédentes, restés dans storage.local, sont recopiés une fois puis effacés.
   async function load() {
@@ -66,5 +86,5 @@
     return sanitize(await api.storage.sync.get(DEFAULTS));
   }
 
-  globalThis.FluentSettings = { api, LIMITS, COLORS, CAPS_COLORS, PRESETS, DEFAULTS, sanitize, load };
+  globalThis.FluentSettings = { api, LIMITS, COLORS, CAPS_COLORS, PRESETS, DEFAULTS, sanitize, load, sameSite, matchSite, parseSite };
 })();

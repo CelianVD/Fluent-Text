@@ -175,5 +175,41 @@
   },
   "addSite": { 
     "message": "Add a site" 
+  },
+  "transferOpen": {
+    "message": "Import / export"
+  },
+  "siteCoveredBy": {
+    "message": "Set by"
+  },
+  "transferTitle": {
+    "message": "Import / export configuration"
+  },
+  "transferExportHelp": {
+    "message": "Saves your settings and site lists to a JSON file."
+  },
+  "transferExport": {
+    "message": "Export"
+  },
+  "transferImportHelp": {
+    "message": "Replaces all your settings and site lists with those from the file."
+  },
+  "transferChoose": {
+    "message": "Choose a file…"
+  },
+  "transferAsk": {
+    "message": "Replace the current configuration with the one from this file?"
+  },
+  "transferReplace": {
+    "message": "Replace"
+  },
+  "transferDone": {
+    "message": "Configuration imported."
+  },
+  "transferInvalid": {
+    "message": "This file is not a valid Fluent Text configuration."
+  },
+  "transferFailed": {
+    "message": "Saving failed:"
   }
 }

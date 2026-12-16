@@ -175,5 +175,41 @@
   },
   "addSite": { 
     "message": "Añadir un sitio" 
+  },
+  "transferOpen": {
+    "message": "Importar / exportar"
+  },
+  "siteCoveredBy": {
+    "message": "Definido por"
+  },
+  "transferTitle": {
+    "message": "Importar / exportar la configuración"
+  },
+  "transferExportHelp": {
+    "message": "Guarda tus ajustes y listas de sitios en un archivo JSON."
+  },
+  "transferExport": {
+    "message": "Exportar"
+  },
+  "transferImportHelp": {
+    "message": "Sustituye todos tus ajustes y listas de sitios por los del archivo."
+  },
+  "transferChoose": {
+    "message": "Elegir un archivo…"
+  },
+  "transferAsk": {
+    "message": "¿Sustituir la configuración actual por la de este archivo?"
+  },
+  "transferReplace": {
+    "message": "Sustituir"
+  },
+  "transferDone": {
+    "message": "Configuración importada."
+  },
+  "transferInvalid": {
+    "message": "Este archivo no es una configuración válida de Fluent Text."
+  },
+  "transferFailed": {
+    "message": "Error al guardar:"
   }
 }

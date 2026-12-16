@@ -1,4 +1,4 @@
-const { api, LIMITS, PRESETS, load } = FluentSettings;
+const { api, LIMITS, PRESETS, load, sameSite, matchSite, parseSite } = FluentSettings;
 const $ = id => document.getElementById(id);
 const t = key => api.i18n.getMessage(key);
 
@@ -41,10 +41,16 @@ async function init() {
 
   // Activée partout : l'interrupteur du site la désactive pour ce site. Désactivée partout :
   // il l'active uniquement pour ce site.
+  // Si une règle « *. » couvre le site, l'interrupteur est verrouillé : le basculer
+  // toucherait aussi les autres sous-domaines. La règle se retire dans la liste.
   const renderSite = () => {
-    $("site").checked = s.enabled ? !s.disabledSites.includes(site) : s.enabledSites.includes(site);
-    $("site").disabled = !site;
-    $("siteHint").hidden = s.enabled || !site;
+    const rules = s[s.enabled ? "disabledSites" : "enabledSites"];
+    const listed = !!site && rules.some(rule => matchSite(rule, site));
+    const wild = site && rules.find(rule => rule.startsWith("*.") && matchSite(rule, site));
+    $("site").checked = s.enabled ? !listed : listed;
+    $("site").disabled = !site || !!wild;
+    $("siteHint").textContent = wild ? `${t("siteCoveredBy")} ${wild}` : t("thisSiteOnly");
+    $("siteHint").hidden = !site || (s.enabled && !wild);
   };
   renderSite();
 
@@ -83,17 +89,12 @@ async function init() {
   // Ajout d'un site à la main : adresse complète ou simple nom de domaine. Il va dans la
   // liste qui compte pour le mode actuel (sites désactivés si l'extension est active partout,
   // sites autorisés sinon), comme l'interrupteur du site.
-  const parseHost = text => {
-    text = text.trim();
-    if (!text) return "";
-    try { return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : "https://" + text).hostname; } catch (e) { return ""; }
-  };
   const addSite = () => {
-    const host = parseHost($("newSite").value);
+    const host = parseSite($("newSite").value);
     $("newSite").setAttribute("aria-invalid", !host && $("newSite").value.trim() !== "");
     if (!host) return;
     const list = s.enabled ? "disabledSites" : "enabledSites";
-    if (!s[list].includes(host)) {
+    if (!s[list].some(h => sameSite(h, host))) {
       s[list].push(host);
       save({ [list]: s[list] });
     }
@@ -112,7 +113,7 @@ async function init() {
   };
   $("site").onchange = e => {
     const list = s.enabled ? "disabledSites" : "enabledSites";
-    s[list] = s[list].filter(h => h !== site);
+    s[list] = s[list].filter(h => !sameSite(h, site));
     if (e.target.checked !== s.enabled) s[list].push(site);
     save({ [list]: s[list] });
     renderSites();
@@ -297,10 +298,21 @@ async function init() {
   }
   $("capsOptions").hidden = !s.caps;
 
+  // Import / export dans un onglet : dans Firefox, le sélecteur de fichier ferme le popup.
+  $("transfer").onclick = async () => {
+    clearTimeout(timer);
+    timer = 0;
+    const values = pending;
+    pending = {};
+    if (Object.keys(values).length) await api.storage.sync.set(values);
+    await api.tabs.create({ url: api.runtime.getURL("transfer.html") });
+    close();
+  };
+
   // Réinitialisation, après confirmation : tous les réglages, liste des sites comprise.
   const ask = on => {
     $("confirm").hidden = !on;
-    $("reset").hidden = on;
+    $("reset").hidden = $("transfer").hidden = on;
     (on ? $("no") : $("reset")).focus();
   };
   $("reset").onclick = () => ask(true);
