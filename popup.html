@@ -32,19 +32,22 @@
     </div>
   </div>
   <div id="picker" hidden>
-    <div class="tabs" role="tablist" data-i18n-aria="color">
-      <button type="button" role="tab" class="tab" data-edit="onLight"><i></i><span data-i18n="onLight"></span></button>
-      <button type="button" role="tab" class="tab" data-edit="onDark"><i></i><span data-i18n="onDark"></span></button>
-    </div>
-    <input type="text" id="hex" maxlength="7" spellcheck="false" data-i18n-label="hexCode">
-    <input type="range" id="hue" class="hsl" max="360" data-i18n-label="hue">
-    <input type="range" id="sat" class="hsl" max="100" data-i18n-label="saturation">
-    <input type="range" id="light" class="hsl" max="100" data-i18n-label="lightness">
-    <div class="checks" aria-live="polite">
-      <button type="button" class="check onLight" data-edit="onLight"><i></i><span data-i18n="onLight"></span><b></b></button>
-      <button type="button" class="check onDark" data-edit="onDark"><i></i><span data-i18n="onDark"></span><b></b></button>
-    </div>
-    <button type="button" id="darkAuto" hidden data-i18n="colorAuto"></button>
+    <details open>
+      <summary data-i18n="colorCustom"></summary>
+      <div class="tabs" role="tablist" data-i18n-aria="color">
+        <button type="button" role="tab" class="tab" data-edit="onLight"><i></i><span data-i18n="onLight"></span></button>
+        <button type="button" role="tab" class="tab" data-edit="onDark"><i></i><span data-i18n="onDark"></span></button>
+      </div>
+      <input type="text" id="hex" maxlength="7" spellcheck="false" data-i18n-label="hexCode">
+      <input type="range" id="hue" class="hsl" max="360" data-i18n-label="hue">
+      <input type="range" id="sat" class="hsl" max="100" data-i18n-label="saturation">
+      <input type="range" id="light" class="hsl" max="100" data-i18n-label="lightness">
+      <div class="checks" aria-live="polite">
+        <button type="button" class="check onLight" data-edit="onLight"><i></i><span data-i18n="onLight"></span><b></b></button>
+        <button type="button" class="check onDark" data-edit="onDark"><i></i><span data-i18n="onDark"></span><b></b></button>
+      </div>
+      <button type="button" id="darkAuto" hidden data-i18n="colorAuto"></button>
+    </details>
   </div>
   <label class="slider"><span data-i18n="speed"></span><b id="speedValue"></b><input type="range" id="speed"></label>
   <small class="note" id="stillNote" data-i18n="reducedMotion" hidden></small>

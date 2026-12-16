@@ -122,3 +122,8 @@ summary b { margin-left: auto; color: var(--soft); font-weight: 400; }
 
 :focus-visible:not(#preview) { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+#picker summary { justify-content: flex-start; gap: 8px; min-height: 34px; margin-bottom: 8px; padding: 0 12px; border-radius: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); transition: background .2s; }
+#picker summary:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+#picker summary::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--custom); box-shadow: inset 0 0 0 1px #8888; }
+#picker summary::after { margin-left: auto; font-size: 15px; color: var(--accent); }
