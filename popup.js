@@ -32,32 +32,11 @@ for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute(
 
 async function init() {
   const s = await load();
-  const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-  let site = "";
-  try { site = new URL(tab.url).hostname; } catch (e) { /* page sans adresse lisible */ }
 
   $("enabled").checked = s.enabled;
-  $("siteLabel").textContent = site || t("thisSiteUnavailable");
-
-  // Activée partout : l'interrupteur du site la désactive pour ce site. Désactivée partout :
-  // il l'active uniquement pour ce site.
-  const renderSite = () => {
-    $("site").checked = s.enabled ? !s.disabledSites.includes(site) : s.enabledSites.includes(site);
-    $("site").disabled = !site;
-    $("siteHint").hidden = s.enabled || !site;
-  };
-  renderSite();
-
   $("enabled").onchange = e => {
     s.enabled = e.target.checked;
-    renderSite();
     save({ enabled: s.enabled });
-  };
-  $("site").onchange = e => {
-    const list = s.enabled ? "disabledSites" : "enabledSites";
-    s[list] = s[list].filter(h => h !== site);
-    if (e.target.checked !== s.enabled) s[list].push(site);
-    save({ [list]: s[list] });
   };
 
   for (const [key, unit] of [["speed", " ms"], ["blink", " ms"], ["width", " px"], ["height", " %"], ["opacity", " %"]]) {
@@ -90,7 +69,7 @@ async function init() {
   }
   $("capsOptions").hidden = !s.caps;
 
-  // Réinitialisation, après confirmation : tous les réglages, liste des sites comprise.
+  // Réinitialisation, après confirmation : tous les réglages.
   const ask = on => {
     $("confirm").hidden = !on;
     $("reset").hidden = on;
