@@ -100,5 +100,77 @@
   },
   "capsBig": {
     "message": "Enlarge caret"
+  },
+  "presets": {
+    "message": "Presets"
+  },
+  "presetDiscreet": {
+    "message": "Subtle"
+  },
+  "presetFluid": {
+    "message": "Smooth"
+  },
+  "presetLively": {
+    "message": "Lively"
+  },
+  "colorCustom": {
+    "message": "Custom color"
+  },
+  "hexCode": {
+    "message": "Hex code"
+  },
+  "hue": {
+    "message": "Hue"
+  },
+  "saturation": {
+    "message": "Saturation"
+  },
+  "lightness": {
+    "message": "Lightness"
+  },
+  "onLight": {
+    "message": "On light"
+  },
+  "onDark": {
+    "message": "On dark"
+  },
+  "contrastOk": {
+    "message": "clear"
+  },
+  "contrastLow": {
+    "message": "faint"
+  },
+  "reducedMotion": {
+    "message": "Gliding is off: “reduce motion” is on."
+  },
+  "blinkStyle": {
+    "message": "Style"
+  },
+  "blinkFade": {
+    "message": "Fade"
+  },
+  "blinkSharp": {
+    "message": "Sharp"
+  },
+  "blinkBreathe": {
+    "message": "Breathe"
+  },
+  "blinkNone": {
+    "message": "None"
+  },
+  "sites": {
+    "message": "Saved sites"
+  },
+  "noSites": {
+    "message": "No sites yet."
+  },
+  "disabledOn": {
+    "message": "Disabled on"
+  },
+  "enabledOn": {
+    "message": "Enabled only on (when “Everywhere” is off)"
+  },
+  "removeSite": {
+    "message": "Remove this site"
   }
 }

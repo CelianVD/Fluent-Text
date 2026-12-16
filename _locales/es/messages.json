@@ -100,5 +100,77 @@
   },
   "capsBig": {
     "message": "Agrandar el cursor"
+  },
+  "presets": {
+    "message": "Ajustes predefinidos"
+  },
+  "presetDiscreet": {
+    "message": "Discreto"
+  },
+  "presetFluid": {
+    "message": "Fluido"
+  },
+  "presetLively": {
+    "message": "Vivo"
+  },
+  "colorCustom": {
+    "message": "Color libre"
+  },
+  "hexCode": {
+    "message": "Código hexadecimal"
+  },
+  "hue": {
+    "message": "Tono"
+  },
+  "saturation": {
+    "message": "Saturación"
+  },
+  "lightness": {
+    "message": "Luminosidad"
+  },
+  "onLight": {
+    "message": "Sobre claro"
+  },
+  "onDark": {
+    "message": "Sobre oscuro"
+  },
+  "contrastOk": {
+    "message": "visible"
+  },
+  "contrastLow": {
+    "message": "tenue"
+  },
+  "reducedMotion": {
+    "message": "Deslizamiento desactivado: «reducir movimiento» está activo."
+  },
+  "blinkStyle": {
+    "message": "Tipo"
+  },
+  "blinkFade": {
+    "message": "Fundido"
+  },
+  "blinkSharp": {
+    "message": "Nítido"
+  },
+  "blinkBreathe": {
+    "message": "Respiración"
+  },
+  "blinkNone": {
+    "message": "Ninguno"
+  },
+  "sites": {
+    "message": "Sitios guardados"
+  },
+  "noSites": {
+    "message": "Todavía no hay sitios."
+  },
+  "disabledOn": {
+    "message": "Desactivado en"
+  },
+  "enabledOn": {
+    "message": "Activado solo en (cuando «En todas partes» está apagado)"
+  },
+  "removeSite": {
+    "message": "Quitar este sitio"
   }
 }

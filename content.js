@@ -5,6 +5,8 @@
   const TYPES = ["text", "search", "url", "tel", ""];
 
   let settings = sanitize({ ...DEFAULTS });
+  // « Réduire les animations » (réglage système) : ni glissement, ni effet de retour.
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
   let host, caret, blink, morph;
   let caps = false; // Verr. Maj. active (lue sur les événements clavier et souris)
   let fromNative = false; // au retour d'un mouvement, on part de l'aspect du curseur natif
@@ -164,10 +166,11 @@
     const color = nativeColor(source);
     // Le site masque volontairement le curseur (il dessine le sien) : on n'en ajoute pas.
     if (isInvisible(color)) return hideCaret();
-    const ms = carried || performance.now() < snapUntil ? 0 : settings.speed;
+    const ms = still.matches || carried || performance.now() < snapUntil ? 0 : settings.speed;
     const shade = name => {
       // Le texte du champ indique si le fond est sombre (sinon, on se fie au curseur natif).
       const text = getComputedStyle(source).color;
+      if (name === "custom") return settings.customColor; // telle que choisie, sur tout fond
       return PALETTE[name][isLight(isInvisible(text) ? color : text) ? 1 : 0];
     };
     // Verr. Maj. active : couleur choisie et/ou curseur agrandi.
@@ -191,19 +194,36 @@
     caret.style.transform = `translate(${left}px, ${top}px)`;
 
     morph?.cancel();
-    if (fromNative) {
-      fromNative = false;
+    const back = fromNative && !still.matches;
+    fromNative = false;
+    if (back) {
       morph = caret.animate(
         [{ width: "1px", height: pos.h + "px", opacity: 1, transform: `translate(${pos.x - 0.5}px, ${pos.y}px)` }, {}],
         { duration: MORPH, easing: "ease-out" });
     }
 
-    // Reste plein pendant la frappe, puis reprend le fondu.
+    // Reste plein pendant la frappe, puis clignote selon le type choisi.
     blink?.cancel();
-    blink = caret.animate(
-      [{ opacity: max, offset: 0 }, { opacity: max, offset: 0.4 }, { opacity: 0, offset: 0.6 },
-       { opacity: 0, offset: 0.85 }, { opacity: max, offset: 1 }],
-      { duration: settings.blink, delay: 400, iterations: Infinity, easing: "ease-in-out" });
+    blink = null;
+    if (settings.blinkStyle === "none") return;
+    const [frames, easing] = blinkFrames(settings.blinkStyle, max);
+    blink = caret.animate(frames, { duration: settings.blink, delay: 400, iterations: Infinity, easing });
+  }
+
+  // Images clés et courbe de chaque type de clignotement.
+  function blinkFrames(style, max) {
+    // Net : allumé la moitié du temps, éteint l'autre, sans transition.
+    if (style === "sharp") {
+      return [[{ opacity: max, offset: 0 }, { opacity: max, offset: 0.5 },
+        { opacity: 0, offset: 0.5 }, { opacity: 0, offset: 1 }], "linear"];
+    }
+    // Respiration : varie en continu sans jamais disparaître.
+    if (style === "breathe") {
+      return [[{ opacity: max, easing: "ease-in-out" }, { opacity: max * 0.25, easing: "ease-in-out" },
+        { opacity: max }], "linear"];
+    }
+    return [[{ opacity: max, offset: 0 }, { opacity: max, offset: 0.4 }, { opacity: 0, offset: 0.6 },
+      { opacity: 0, offset: 0.85 }, { opacity: max, offset: 1 }], "ease-in-out"];
   }
 
   function attach(el) {
@@ -333,6 +353,8 @@
     document.addEventListener(type, () => wake(), true);
   }
   for (const type of ["resize", "focus", "blur"]) window.addEventListener(type, () => wake(300));
+
+  still.addEventListener("change", () => { restyle = true; wake(); });
 
   load().then(s => { settings = s; refresh(); }).catch(() => refresh());
   api.storage.onChanged.addListener((changes, area) => {

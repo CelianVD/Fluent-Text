@@ -1,4 +1,4 @@
-const { api, LIMITS, load } = FluentSettings;
+const { api, LIMITS, PRESETS, load } = FluentSettings;
 const $ = id => document.getElementById(id);
 const t = key => api.i18n.getMessage(key);
 
@@ -48,6 +48,38 @@ async function init() {
   };
   renderSite();
 
+  // Liste des sites enregistrés, avec un bouton pour retirer chacun.
+  const renderSites = () => {
+    let total = 0;
+    for (const group of document.querySelectorAll("[data-list]")) {
+      const list = group.dataset.list;
+      group.hidden = !s[list].length;
+      total += s[list].length;
+      group.querySelector("ul").replaceChildren(...[...s[list]].sort().map(host => {
+        const item = document.createElement("li");
+        const name = document.createElement("span");
+        const remove = document.createElement("button");
+        name.textContent = name.title = host;
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.title = t("removeSite");
+        remove.setAttribute("aria-label", `${t("removeSite")} : ${host}`);
+        remove.onclick = () => {
+          s[list] = s[list].filter(h => h !== host);
+          save({ [list]: s[list] });
+          renderSite();
+          renderSites();
+          (document.querySelector("#sites li button") || document.querySelector("#sites summary")).focus();
+        };
+        item.append(name, remove);
+        return item;
+      }));
+    }
+    $("siteCount").textContent = total;
+    $("noSites").hidden = total > 0;
+  };
+  renderSites();
+
   $("enabled").onchange = e => {
     s.enabled = e.target.checked;
     renderSite();
@@ -58,6 +90,16 @@ async function init() {
     s[list] = s[list].filter(h => h !== site);
     if (e.target.checked !== s.enabled) s[list].push(site);
     save({ [list]: s[list] });
+    renderSites();
+  };
+
+  // Met à jour l'affichage d'une jauge (valeur et remplissage).
+  const shows = {};
+  // Préréglage enfoncé : seulement si toutes ses valeurs correspondent.
+  const markPreset = () => {
+    for (const b of document.querySelectorAll("[data-preset]")) {
+      b.setAttribute("aria-pressed", Object.entries(PRESETS[b.dataset.preset]).every(([k, v]) => s[k] === v));
+    }
   };
 
   for (const [key, unit] of [["speed", " ms"], ["blink", " ms"], ["width", " px"], ["height", " %"], ["opacity", " %"]]) {
@@ -70,15 +112,113 @@ async function init() {
     };
     input.value = s[key];
     show();
-    input.oninput = () => { show(); save({ [key]: Number(input.value) }); };
+    shows[key] = show;
+    input.oninput = () => {
+      s[key] = Number(input.value);
+      show();
+      markPreset();
+      if (key === "opacity") renderChecks();
+      save({ [key]: s[key] });
+    };
   }
+
+  // Type de clignotement : sans clignotement, sa durée n'a plus d'effet.
+  const renderBlink = () => {
+    $("blinkStyle").value = s.blinkStyle;
+    $("blink").disabled = s.blinkStyle === "none";
+  };
+  $("blinkStyle").onchange = e => {
+    s.blinkStyle = e.target.value;
+    renderBlink();
+    markPreset();
+    save({ blinkStyle: s.blinkStyle });
+  };
+  renderBlink();
+
+  for (const b of document.querySelectorAll("[data-preset]")) {
+    b.onclick = () => {
+      const values = PRESETS[b.dataset.preset];
+      Object.assign(s, values);
+      for (const [key, show] of Object.entries(shows)) {
+        $(key).value = s[key];
+        show();
+      }
+      renderBlink();
+      renderChecks();
+      markPreset();
+      save(values);
+    };
+  }
+  markPreset();
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const renderStill = () => { $("stillNote").hidden = !still.matches; };
+  still.addEventListener("change", renderStill);
+  renderStill();
+
+  // Couleur libre. Sélecteur maison : dans Firefox, la fenêtre de <input type="color">
+  // peut fermer le popup avant que la couleur soit enregistrée.
+  function renderChecks() {
+    for (const [name, bg] of [["onLight", "#ffffff"], ["onDark", "#121212"]]) {
+      const box = document.querySelector("." + name);
+      const ratio = FluentColor.contrast(s.customColor, bg, s.opacity / 100);
+      const ok = ratio >= 3; // seuil WCAG 1.4.11 pour un élément non textuel
+      box.classList.toggle("fail", !ok);
+      box.querySelector("i").style.cssText = `background:${s.customColor};opacity:${s.opacity / 100}`;
+      // Tronqué, pas arrondi : 2,99 ne doit pas s'afficher « 3,0 ».
+      const shown = (Math.floor(ratio * 10) / 10).toLocaleString(api.i18n.getUILanguage(), { minimumFractionDigits: 1 });
+      box.querySelector("b").textContent = `${ok ? "✓" : "✗"} ${shown}:1 ${t(ok ? "contrastOk" : "contrastLow")}`;
+    }
+    $("picker").style.setProperty("--custom", s.customColor);
+    document.querySelector(".swatch[value=custom]").style.setProperty("--c", s.customColor);
+  }
+  const paintTracks = () => {
+    const h = $("hue").value, sat = $("sat").value, l = $("light").value;
+    $("sat").style.setProperty("--track", `linear-gradient(to right, hsl(${h} 0% ${l}%), hsl(${h} 100% ${l}%))`);
+    $("light").style.setProperty("--track", `linear-gradient(to right, #000, hsl(${h} ${sat}% 50%), #fff)`);
+  };
+  const syncSliders = () => {
+    [$("hue").value, $("sat").value, $("light").value] = FluentColor.toHsl(s.customColor);
+    paintTracks();
+  };
+  const setColor = hex => {
+    s.customColor = hex;
+    renderChecks();
+    save({ customColor: hex });
+  };
+  for (const id of ["hue", "sat", "light"]) {
+    $(id).oninput = () => {
+      const hex = FluentColor.toHex($("hue").value, $("sat").value, $("light").value);
+      $("hex").value = hex;
+      paintTracks();
+      setColor(hex);
+    };
+  }
+  $("hex").oninput = () => {
+    const hex = "#" + $("hex").value.trim().replace(/^#/, "").toLowerCase();
+    if (!/^#[0-9a-f]{6}$/.test(hex)) return;
+    setColor(hex);
+    syncSliders();
+  };
+  $("hex").onchange = () => { $("hex").value = s.customColor; };
+  $("hex").value = s.customColor;
+  syncSliders();
+  renderChecks();
 
   // Pastilles de couleur (curseur, puis couleur avec Verr. Maj.).
   for (const name of ["color", "capsColor"]) {
     const swatches = [...document.querySelectorAll(`input[name=${name}]`)];
     (swatches.find(r => r.value === s[name]) || swatches[0]).checked = true;
-    for (const r of swatches) r.onchange = () => r.checked && save({ [name]: r.value });
+    for (const r of swatches) {
+      r.onchange = () => {
+        if (!r.checked) return;
+        if (name === "color") $("picker").hidden = r.value !== "custom";
+        save({ [name]: r.value });
+      };
+    }
   }
+
+  $("picker").hidden = s.color !== "custom";
 
   // Verr. Maj.
   for (const key of ["caps", "capsBig"]) {

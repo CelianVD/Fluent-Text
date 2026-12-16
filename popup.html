@@ -11,7 +11,13 @@
   </label>
 </section>
 
-<section>
+<div class="presets" role="group" data-i18n-aria="presets">
+  <button type="button" data-preset="discreet" data-i18n="presetDiscreet"></button>
+  <button type="button" data-preset="fluid" data-i18n="presetFluid"></button>
+  <button type="button" data-preset="lively" data-i18n="presetLively"></button>
+</div>
+
+<section class="look">
   <input type="text" id="preview" value="" spellcheck="false">
   <div class="colors" role="radiogroup" data-i18n-aria="color">
     <span data-i18n="color"></span>
@@ -22,9 +28,29 @@
       <input type="radio" name="color" value="red" class="swatch" data-i18n-label="colorRed">
       <input type="radio" name="color" value="green" class="swatch" data-i18n-label="colorGreen">
       <input type="radio" name="color" value="yellow" class="swatch" data-i18n-label="colorYellow">
+      <input type="radio" name="color" value="custom" class="swatch" data-i18n-label="colorCustom">
+    </div>
+  </div>
+  <div id="picker" hidden>
+    <input type="text" id="hex" maxlength="7" spellcheck="false" data-i18n-label="hexCode">
+    <input type="range" id="hue" class="hsl" max="360" data-i18n-label="hue">
+    <input type="range" id="sat" class="hsl" max="100" data-i18n-label="saturation">
+    <input type="range" id="light" class="hsl" max="100" data-i18n-label="lightness">
+    <div class="checks" aria-live="polite">
+      <div class="check onLight"><i></i><span data-i18n="onLight"></span><b></b></div>
+      <div class="check onDark"><i></i><span data-i18n="onDark"></span><b></b></div>
     </div>
   </div>
   <label class="slider"><span data-i18n="speed"></span><b id="speedValue"></b><input type="range" id="speed"></label>
+  <small class="note" id="stillNote" data-i18n="reducedMotion" hidden></small>
+  <label class="row compact"><span data-i18n="blinkStyle"></span>
+    <select id="blinkStyle">
+      <option value="fade" data-i18n="blinkFade"></option>
+      <option value="sharp" data-i18n="blinkSharp"></option>
+      <option value="breathe" data-i18n="blinkBreathe"></option>
+      <option value="none" data-i18n="blinkNone"></option>
+    </select>
+  </label>
   <label class="slider"><span data-i18n="blink"></span><b id="blinkValue"></b><input type="range" id="blink"></label>
   <label class="slider"><span data-i18n="width"></span><b id="widthValue"></b><input type="range" id="width"></label>
   <label class="slider"><span data-i18n="height"></span><b id="heightValue"></b><input type="range" id="height"></label>
@@ -49,6 +75,15 @@
   </div>
 </section>
 
+<section>
+  <details id="sites">
+    <summary><span data-i18n="sites"></span><b id="siteCount"></b></summary>
+    <p id="noSites" data-i18n="noSites"></p>
+    <div data-list="disabledSites"><h2 data-i18n="disabledOn"></h2><ul></ul></div>
+    <div data-list="enabledSites"><h2 data-i18n="enabledOn"></h2><ul></ul></div>
+  </details>
+</section>
+
 <footer>
   <button type="button" id="reset" data-i18n="reset"></button>
   <span id="confirm" hidden>
@@ -59,6 +94,7 @@
 </footer>
 
 <script src="settings.js"></script>
+<script src="color.js"></script>
 <script src="measure.js"></script>
 <script src="popup.js"></script>
 <script src="content.js"></script>

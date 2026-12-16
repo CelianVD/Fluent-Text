@@ -100,5 +100,77 @@
   },
   "capsBig": {
     "message": "Agrandir le curseur"
+  },
+  "presets": {
+    "message": "Préréglages"
+  },
+  "presetDiscreet": {
+    "message": "Discret"
+  },
+  "presetFluid": {
+    "message": "Fluide"
+  },
+  "presetLively": {
+    "message": "Vif"
+  },
+  "colorCustom": {
+    "message": "Couleur libre"
+  },
+  "hexCode": {
+    "message": "Code hexadécimal"
+  },
+  "hue": {
+    "message": "Teinte"
+  },
+  "saturation": {
+    "message": "Saturation"
+  },
+  "lightness": {
+    "message": "Luminosité"
+  },
+  "onLight": {
+    "message": "Sur clair"
+  },
+  "onDark": {
+    "message": "Sur sombre"
+  },
+  "contrastOk": {
+    "message": "lisible"
+  },
+  "contrastLow": {
+    "message": "faible"
+  },
+  "reducedMotion": {
+    "message": "Glissement coupé : « réduire les animations » est actif."
+  },
+  "blinkStyle": {
+    "message": "Type"
+  },
+  "blinkFade": {
+    "message": "Fondu"
+  },
+  "blinkSharp": {
+    "message": "Net"
+  },
+  "blinkBreathe": {
+    "message": "Respiration"
+  },
+  "blinkNone": {
+    "message": "Aucun"
+  },
+  "sites": {
+    "message": "Sites enregistrés"
+  },
+  "noSites": {
+    "message": "Aucun site pour le moment."
+  },
+  "disabledOn": {
+    "message": "Désactivée sur"
+  },
+  "enabledOn": {
+    "message": "Activée uniquement sur (quand « Partout » est coupé)"
+  },
+  "removeSite": {
+    "message": "Retirer ce site"
   }
 }
