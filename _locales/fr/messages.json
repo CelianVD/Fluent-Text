@@ -67,5 +67,38 @@
   },
   "previewTwo": {
     "message": "Essayez de régler les curseurs !"
+  },
+  "thisSiteOnly": {
+    "message": "Uniquement sur ce site"
+  },
+  "curve": {
+    "message": "Courbe"
+  },
+  "curveSoft": {
+    "message": "Douce"
+  },
+  "curveBalanced": {
+    "message": "Équilibrée"
+  },
+  "curveLinear": {
+    "message": "Linéaire"
+  },
+  "curveBounce": {
+    "message": "Rebond"
+  },
+  "stretch": {
+    "message": "Étirement"
+  },
+  "caps": {
+    "message": "Verr. Maj."
+  },
+  "capsColor": {
+    "message": "Couleur avec Verr. Maj."
+  },
+  "capsColorNone": {
+    "message": "Pas de changement de couleur"
+  },
+  "capsBig": {
+    "message": "Agrandir le curseur"
   }
 }

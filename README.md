@@ -1,6 +1,6 @@
 # Fluent Text
 
-![Version](https://img.shields.io/badge/version-1.12-blue.svg)
+![Version](https://img.shields.io/badge/version-1.13-blue.svg)
 ![Licence MIT](https://img.shields.io/badge/Licence-MIT-green.svg)
 ![Firefox](https://img.shields.io/badge/Firefox-Compatible-0DBA2D?logo=firefox-browser&logoColor=white)
 ![Chrome](https://img.shields.io/badge/Chrome-Compatible-0DBA2D?logo=google-chrome&logoColor=white)
@@ -15,12 +15,13 @@ Développé premièrement pour Firefox, **Fluent Text** est une **extension pour
 
 ## Fonctionnalités et limitations
 
-* Glissement fluide du curseur lors de la frappe
+* Glissement fluide et doux du curseur lors de la frappe
 * Couleur du curseur au choix : automatique (noir ou blanc selon le champ, par défaut), bleu, rose, rouge, vert ou jaune. Les couleurs s'éclaircissent légèrement sur fond sombre.
 * Plusieurs paramètres personnalisables : le niveau de glissement, le clignotement, l'épaisseur, la hauteur et l'opacité du curseur, avec un bouton pour tout réinitialiser (après confirmation).
+* Indicateur de Verr. Maj. optionnel (désactivé par défaut) : le curseur change de couleur et/ou s'agrandit quand la touche est active. L'état est lu dès la première touche pressée dans la page.
 * Réglages synchronisés entre vos appareils (via la synchronisation du navigateur).
 * Interface en français, anglais et espagnol (selon la langue du navigateur).
-* **Il est possible de désactiver l'extension partout ou que pour le site actuel** pour permettre à chacun de désactiver sur les sites qui pourraient ne pas marcher convenablement. D'ailleurs, il n'est pas garanti que l'extension marchera sur tous les sites.
+* **Il est possible de désactiver l'extension partout ou que pour le site actuel** pour permettre à chacun de désactiver sur les sites qui pourraient ne pas marcher convenablement. Désactivée partout, l'interrupteur du site devient « Uniquement sur ce site » : on peut ainsi n'activer l'extension que sur quelques sites. D'ailleurs, il n'est pas garanti que l'extension marchera sur tous les sites.
 * **Les langues qui s'écrivent de droite à gauche (arabe, hébreu…) ne sont pas gérées** dans les champs de texte classiques : le curseur fluide peut y être mal placé. Dans ce cas, désactivez l'extension pour le site concerné.
 * Il n'est pas possible de rentre la frappe de la recherche via la barre de recherche du navigateur fluide car c'est un composant du navigateur et non de la page web sur laquelle l'extension peut agir.
 

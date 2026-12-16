@@ -67,5 +67,38 @@
   },
   "previewTwo": {
     "message": "¡Prueba a mover los controles!"
+  },
+  "thisSiteOnly": {
+    "message": "Solo en este sitio"
+  },
+  "curve": {
+    "message": "Curva"
+  },
+  "curveSoft": {
+    "message": "Suave"
+  },
+  "curveBalanced": {
+    "message": "Equilibrada"
+  },
+  "curveLinear": {
+    "message": "Lineal"
+  },
+  "curveBounce": {
+    "message": "Rebote"
+  },
+  "stretch": {
+    "message": "Estiramiento"
+  },
+  "caps": {
+    "message": "Bloq Mayús"
+  },
+  "capsColor": {
+    "message": "Color con Bloq Mayús"
+  },
+  "capsColorNone": {
+    "message": "Sin cambio de color"
+  },
+  "capsBig": {
+    "message": "Agrandar el cursor"
   }
 }

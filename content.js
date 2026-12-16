@@ -6,6 +6,7 @@
 
   let settings = sanitize({ ...DEFAULTS });
   let host, caret, blink, morph;
+  let caps = false; // Verr. Maj. active (lue sur les événements clavier et souris)
   let fromNative = false; // au retour d'un mouvement, on part de l'aspect du curseur natif
   const MORPH = 160;
   let typedAt = -1000; // un défilement provoqué par la frappe ne doit pas faire basculer
@@ -35,6 +36,9 @@
     green: ["#34c759", "#30d158"], yellow: ["#ffcc00", "#ffd60a"]
   };
 
+  // Courbe de glissement fixe : douce (cubic-bezier(0, 0, 0.58, 1)).
+  const SOFT_CURVE = "cubic-bezier(0, 0, 0.58, 1)";
+
   // Vrai si la couleur (rgb/rgba) est claire, donc probablement posée sur un fond sombre.
   function isLight(color) {
     const n = color.match(/[\d.]+/g);
@@ -50,7 +54,11 @@
     }
     return location.hostname;
   }
-  const active = () => settings.enabled && !settings.disabledSites.includes(siteName());
+  // Activée partout sauf sur les sites listés, ou désactivée partout sauf sur les sites listés.
+  function active() {
+    const site = siteName();
+    return settings.enabled ? !settings.disabledSites.includes(site) : settings.enabledSites.includes(site);
+  }
 
   function build() {
     if (host) return;
@@ -157,22 +165,30 @@
     // Le site masque volontairement le curseur (il dessine le sien) : on n'en ajoute pas.
     if (isInvisible(color)) return hideCaret();
     const ms = carried || performance.now() < snapUntil ? 0 : settings.speed;
-    caret.style.transition = `transform ${ms}ms ease-out, height ${ms}ms ease-out`;
-    let paint = color;
-    if (settings.color !== "auto") {
+    const shade = name => {
       // Le texte du champ indique si le fond est sombre (sinon, on se fie au curseur natif).
       const text = getComputedStyle(source).color;
-      paint = PALETTE[settings.color][isLight(isInvisible(text) ? color : text) ? 1 : 0];
-    }
+      return PALETTE[name][isLight(isInvisible(text) ? color : text) ? 1 : 0];
+    };
+    // Verr. Maj. active : couleur choisie et/ou curseur agrandi.
+    const alert = settings.caps && caps;
+    const big = alert && settings.capsBig;
+    let paint = color;
+    if (alert && settings.capsColor !== "none") paint = shade(settings.capsColor);
+    else if (settings.color !== "auto") paint = shade(settings.color);
     caret.style.background = paint;
-    const h = pos.h * settings.height / 100;
+    const w = settings.width * (big ? 1.6 : 1);
+    const h = pos.h * settings.height / 100 * (big ? 1.3 : 1);
     const max = settings.opacity / 100;
-    caret.style.width = settings.width + "px";
+    const left = pos.x - w / 2, top = pos.y + (pos.h - h) / 2;
+
+    caret.style.width = w + "px";
     caret.style.height = h + "px";
     caret.style.opacity = max;
     caret.style.display = "block";
     keepAlive();
-    caret.style.transform = `translate(${pos.x - settings.width / 2}px, ${pos.y + (pos.h - h) / 2}px)`;
+    caret.style.transition = `transform ${ms}ms ${SOFT_CURVE}, height ${ms}ms ease-out, width ${ms}ms ease-out`;
+    caret.style.transform = `translate(${left}px, ${top}px)`;
 
     morph?.cancel();
     if (fromNative) {
@@ -296,6 +312,15 @@
   document.addEventListener("scroll", onScroll, { capture: true, passive: true });
 
   document.addEventListener("wheel", onWheel, { capture: true, passive: true });
+
+  // Verr. Maj. : lue sur chaque événement clavier ou souris (aucune autre API ne la donne).
+  function readCaps(e) {
+    const on = e.getModifierState?.("CapsLock") === true;
+    if (on === caps) return;
+    caps = on;
+    if (settings.caps) { restyle = true; wake(); }
+  }
+  for (const type of ["keydown", "keyup", "pointerdown"]) document.addEventListener(type, readCaps, true);
 
   document.addEventListener("keydown", typing, true);
   document.addEventListener("beforeinput", typing, true);

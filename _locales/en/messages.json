@@ -67,5 +67,38 @@
   },
   "previewTwo": {
     "message": "Try moving the sliders!"
+  },
+  "thisSiteOnly": {
+    "message": "Only on this site"
+  },
+  "curve": {
+    "message": "Curve"
+  },
+  "curveSoft": {
+    "message": "Soft"
+  },
+  "curveBalanced": {
+    "message": "Balanced"
+  },
+  "curveLinear": {
+    "message": "Linear"
+  },
+  "curveBounce": {
+    "message": "Bounce"
+  },
+  "stretch": {
+    "message": "Stretch"
+  },
+  "caps": {
+    "message": "Caps Lock"
+  },
+  "capsColor": {
+    "message": "Color with Caps Lock"
+  },
+  "capsColorNone": {
+    "message": "No color change"
+  },
+  "capsBig": {
+    "message": "Enlarge caret"
   }
 }

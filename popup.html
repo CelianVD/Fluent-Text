@@ -5,7 +5,10 @@
 
 <section>
   <label class="row"><span data-i18n="everywhere"></span><input type="checkbox" role="switch" id="enabled"></label>
-  <label class="row"><span id="siteLabel" data-i18n="thisSite"></span><input type="checkbox" role="switch" id="site"></label>
+  <label class="row">
+    <span class="site"><span id="siteLabel" data-i18n="thisSite"></span><small id="siteHint" data-i18n="thisSiteOnly" hidden></small></span>
+    <input type="checkbox" role="switch" id="site">
+  </label>
 </section>
 
 <section>
@@ -26,6 +29,24 @@
   <label class="slider"><span data-i18n="width"></span><b id="widthValue"></b><input type="range" id="width"></label>
   <label class="slider"><span data-i18n="height"></span><b id="heightValue"></b><input type="range" id="height"></label>
   <label class="slider"><span data-i18n="opacity"></span><b id="opacityValue"></b><input type="range" id="opacity"></label>
+</section>
+
+<section>
+  <label class="row compact"><span data-i18n="caps"></span><input type="checkbox" role="switch" id="caps"></label>
+  <div id="capsOptions" hidden>
+    <div class="colors" role="radiogroup" data-i18n-aria="capsColor">
+      <span data-i18n="color"></span>
+      <div class="swatches">
+        <input type="radio" name="capsColor" value="none" class="swatch" data-i18n-label="capsColorNone">
+        <input type="radio" name="capsColor" value="blue" class="swatch" data-i18n-label="colorBlue">
+        <input type="radio" name="capsColor" value="pink" class="swatch" data-i18n-label="colorPink">
+        <input type="radio" name="capsColor" value="red" class="swatch" data-i18n-label="colorRed">
+        <input type="radio" name="capsColor" value="green" class="swatch" data-i18n-label="colorGreen">
+        <input type="radio" name="capsColor" value="yellow" class="swatch" data-i18n-label="colorYellow">
+      </div>
+    </div>
+    <label class="row compact"><span data-i18n="capsBig"></span><input type="checkbox" role="switch" id="capsBig"></label>
+  </div>
 </section>
 
 <footer>

@@ -37,18 +37,27 @@ async function init() {
   try { site = new URL(tab.url).hostname; } catch (e) { /* page sans adresse lisible */ }
 
   $("enabled").checked = s.enabled;
-  $("site").checked = !s.disabledSites.includes(site);
-  $("site").disabled = !s.enabled || !site;
   $("siteLabel").textContent = site || t("thisSiteUnavailable");
 
+  // Activée partout : l'interrupteur du site la désactive pour ce site. Désactivée partout :
+  // il l'active uniquement pour ce site.
+  const renderSite = () => {
+    $("site").checked = s.enabled ? !s.disabledSites.includes(site) : s.enabledSites.includes(site);
+    $("site").disabled = !site;
+    $("siteHint").hidden = s.enabled || !site;
+  };
+  renderSite();
+
   $("enabled").onchange = e => {
-    $("site").disabled = !e.target.checked || !site;
-    save({ enabled: e.target.checked });
+    s.enabled = e.target.checked;
+    renderSite();
+    save({ enabled: s.enabled });
   };
   $("site").onchange = e => {
-    s.disabledSites = s.disabledSites.filter(h => h !== site);
-    if (!e.target.checked) s.disabledSites.push(site);
-    save({ disabledSites: s.disabledSites });
+    const list = s.enabled ? "disabledSites" : "enabledSites";
+    s[list] = s[list].filter(h => h !== site);
+    if (e.target.checked !== s.enabled) s[list].push(site);
+    save({ [list]: s[list] });
   };
 
   for (const [key, unit] of [["speed", " ms"], ["blink", " ms"], ["width", " px"], ["height", " %"], ["opacity", " %"]]) {
@@ -64,10 +73,22 @@ async function init() {
     input.oninput = () => { show(); save({ [key]: Number(input.value) }); };
   }
 
-  const swatches = [...document.querySelectorAll("input[name=color]")];
-  const current = swatches.find(r => r.value === s.color) || swatches[0];
-  current.checked = true;
-  for (const r of swatches) r.onchange = () => r.checked && save({ color: r.value });
+  // Pastilles de couleur (curseur, puis couleur avec Verr. Maj.).
+  for (const name of ["color", "capsColor"]) {
+    const swatches = [...document.querySelectorAll(`input[name=${name}]`)];
+    (swatches.find(r => r.value === s[name]) || swatches[0]).checked = true;
+    for (const r of swatches) r.onchange = () => r.checked && save({ [name]: r.value });
+  }
+
+  // Verr. Maj.
+  for (const key of ["caps", "capsBig"]) {
+    $(key).checked = s[key];
+    $(key).onchange = e => {
+      if (key === "caps") $("capsOptions").hidden = !e.target.checked;
+      save({ [key]: e.target.checked });
+    };
+  }
+  $("capsOptions").hidden = !s.caps;
 
   // Réinitialisation, après confirmation : tous les réglages, liste des sites comprise.
   const ask = on => {

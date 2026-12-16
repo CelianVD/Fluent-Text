@@ -14,18 +14,30 @@
     opacity: [30, 100, 5, 80]
   };
   const COLORS = ["auto", "blue", "pink", "red", "green", "yellow"];
+  const CAPS_COLORS = ["none", "blue", "pink", "red", "green", "yellow"];
 
-  const DEFAULTS = { enabled: true, color: "auto", disabledSites: [] };
+  const DEFAULTS = {
+    enabled: true, color: "auto",
+    caps: false, capsColor: "red", capsBig: true,
+    disabledSites: [], enabledSites: []
+  };
   for (const [key, limit] of Object.entries(LIMITS)) DEFAULTS[key] = limit[3];
 
   // Les valeurs du stockage ne sont jamais utilisées sans contrôle.
   function sanitize(s) {
     s.enabled = s.enabled !== false;
     if (!COLORS.includes(s.color)) s.color = "auto";
+    if (!CAPS_COLORS.includes(s.capsColor)) s.capsColor = "red";
+    s.caps = s.caps === true;
+    s.capsBig = s.capsBig !== false;
     for (const [key, [min, max, , fallback]] of Object.entries(LIMITS)) {
       s[key] = Number.isFinite(s[key]) ? Math.min(max, Math.max(min, s[key])) : fallback;
     }
-    s.disabledSites = Array.isArray(s.disabledSites) ? s.disabledSites.filter(h => typeof h === "string") : [];
+    // Sites désactivés (quand l'extension est active partout) et sites autorisés (quand
+    // elle est désactivée partout).
+    for (const list of ["disabledSites", "enabledSites"]) {
+      s[list] = Array.isArray(s[list]) ? s[list].filter(h => typeof h === "string") : [];
+    }
     return s;
   }
 
@@ -40,5 +52,5 @@
     return sanitize(await api.storage.sync.get(DEFAULTS));
   }
 
-  globalThis.FluentSettings = { api, LIMITS, COLORS, DEFAULTS, sanitize, load };
+  globalThis.FluentSettings = { api, LIMITS, COLORS, CAPS_COLORS, DEFAULTS, sanitize, load };
 })();
