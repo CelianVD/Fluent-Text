@@ -30,7 +30,21 @@ for (const el of document.querySelectorAll("[data-i18n-label]")) {
 }
 for (const el of document.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
 
+// Sans l'accès à tous les sites, le script de la page n'est pas injecté. Firefox permet de
+// le refuser ou de le retirer à tout moment : on le redemande depuis le popup.
+const ALL_SITES = { origins: ["<all_urls>"] };
+async function checkAccess() {
+  $("access").hidden = await api.permissions.contains(ALL_SITES);
+}
+$("grant").onclick = () => {
+  // request() doit être appelé directement dans le clic, sans « await » avant.
+  api.permissions.request(ALL_SITES).then(checkAccess);
+  // Firefox : le popup peut masquer la demande, on le ferme.
+  if (api.runtime.getURL("").startsWith("moz-extension:")) close();
+};
+
 async function init() {
+  checkAccess();
   const s = await load();
   const [tab] = await api.tabs.query({ active: true, currentWindow: true });
   let site = "";
@@ -148,19 +162,6 @@ async function init() {
     };
   }
 
-  // Type de clignotement : sans clignotement, sa durée n'a plus d'effet.
-  const renderBlink = () => {
-    $("blinkStyle").value = s.blinkStyle;
-    $("blink").disabled = s.blinkStyle === "none";
-  };
-  $("blinkStyle").onchange = e => {
-    s.blinkStyle = e.target.value;
-    renderBlink();
-    markPreset();
-    save({ blinkStyle: s.blinkStyle });
-  };
-  renderBlink();
-
   for (const b of document.querySelectorAll("[data-preset]")) {
     b.onclick = () => {
       const values = PRESETS[b.dataset.preset];
@@ -169,7 +170,6 @@ async function init() {
         $(key).value = s[key];
         show();
       }
-      renderBlink();
       renderChecks();
       markPreset();
       save(values);

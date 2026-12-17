@@ -39,7 +39,7 @@
     "message": "Glissement"
   },
   "blink": {
-    "message": "Type de clignotement"
+    "message": "Clignotement"
   },
   "width": {
     "message": "Épaisseur"
@@ -70,24 +70,6 @@
   },
   "thisSiteOnly": {
     "message": "Uniquement sur ce site"
-  },
-  "curve": {
-    "message": "Courbe"
-  },
-  "curveSoft": {
-    "message": "Douce"
-  },
-  "curveBalanced": {
-    "message": "Équilibrée"
-  },
-  "curveLinear": {
-    "message": "Linéaire"
-  },
-  "curveBounce": {
-    "message": "Rebond"
-  },
-  "stretch": {
-    "message": "Étirement"
   },
   "caps": {
     "message": "Verr. Maj."
@@ -143,21 +125,6 @@
   "reducedMotion": {
     "message": "Glissement coupé : « réduire les animations » est actif."
   },
-  "blinkStyle": {
-    "message": "Type"
-  },
-  "blinkFade": {
-    "message": "Fondu"
-  },
-  "blinkSharp": {
-    "message": "Net"
-  },
-  "blinkBreathe": {
-    "message": "Respiration"
-  },
-  "blinkNone": {
-    "message": "Aucun"
-  },
   "sites": {
     "message": "Sites enregistrés"
   },
@@ -173,8 +140,8 @@
   "removeSite": {
     "message": "Retirer ce site"
   },
-  "addSite": { 
-    "message": "Ajouter un site" 
+  "addSite": {
+    "message": "Ajouter un site"
   },
   "transferOpen": {
     "message": "Importer / exporter"
@@ -211,5 +178,11 @@
   },
   "transferFailed": {
     "message": "L'enregistrement a échoué :"
+  },
+  "accessHelp": {
+    "message": "Fluent Text n'a pas accès à tous les sites. Autorisez-le, puis rechargez les pages déjà ouvertes."
+  },
+  "accessGrant": {
+    "message": "Autoriser tous les sites"
   }
 }

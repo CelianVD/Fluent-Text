@@ -1,6 +1,6 @@
 # Fluent Text
 
-![Version](https://img.shields.io/badge/version-1.16-blue.svg)
+![Version](https://img.shields.io/badge/version-1.160-blue.svg)
 ![Licence MIT](https://img.shields.io/badge/Licence-MIT-green.svg)
 ![Firefox](https://img.shields.io/badge/Firefox-Compatible-0DBA2D?logo=firefox-browser&logoColor=white)
 ![Chrome](https://img.shields.io/badge/Chrome-Compatible-0DBA2D?logo=google-chrome&logoColor=white)
@@ -19,7 +19,7 @@ Développé premièrement pour Firefox, **Fluent Text** est une **extension pour
 * Couleur du curseur au choix : automatique (noir ou blanc selon le champ, par défaut), bleu, rose, rouge, vert ou jaune. Les couleurs s'éclaircissent légèrement sur fond sombre.
 * Couleur libre (teinte, saturation, luminosité ou code hexadécimal), avec vérification du contraste sur fond clair et sombre. Une version adaptée au fond sombre est proposée automatiquement (même teinte, éclaircie si besoin) ; on peut la modifier à la main, puis revenir à la proposition automatique.
 * Trois préréglages en un clic : Discret, Fluide et Vif.
-* Type de clignotement au choix : fondu, net, respiration ou aucun.
+* Demande d’accès à tous les sites depuis le popup si l’autorisation manque.
 * Respect du réglage système « réduire les animations » : pas de glissement ni d'effet de retour.
 * Liste des sites enregistrés dans le popup, avec retrait sans y retourner.
 * Plusieurs paramètres personnalisables : le niveau de glissement, le clignotement, l'épaisseur, la hauteur et l'opacité du curseur, avec un bouton pour tout réinitialiser (après confirmation).

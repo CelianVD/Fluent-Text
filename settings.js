@@ -16,17 +16,15 @@
   const COLORS = ["auto", "blue", "pink", "red", "green", "yellow", "custom"];
   const CAPS_COLORS = ["none", "blue", "pink", "red", "green", "yellow"];
 
-  const BLINK_STYLES = ["fade", "sharp", "breathe", "none"];
   // Un préréglage règle le mouvement et la forme, jamais la couleur ni les sites.
   const PRESETS = {
-    discreet: { speed: 60, blink: 1600, width: 1, height: 80, opacity: 60, blinkStyle: "breathe" },
-    fluid: { speed: 120, blink: 1200, width: 1.5, height: 90, opacity: 80, blinkStyle: "fade" },
-    lively: { speed: 40, blink: 700, width: 2.5, height: 100, opacity: 100, blinkStyle: "sharp" }
+    discreet: { speed: 60, blink: 1600, width: 1, height: 80, opacity: 60 },
+    fluid: { speed: 120, blink: 1200, width: 1.5, height: 90, opacity: 80 },
+    lively: { speed: 40, blink: 700, width: 2.5, height: 100, opacity: 100 }
   };
 
   const DEFAULTS = {
     enabled: true, color: "auto", customColor: "#8b5cf6", customColorDark: null, customDarkAuto: true,
-    blinkStyle: "fade",
     caps: false, capsColor: "red", capsBig: true,
     disabledSites: [], enabledSites: []
   };
@@ -41,7 +39,6 @@
     // Version pour fond sombre : absente (null) tant que le popup ne l'a pas calculée.
     if (!/^#[0-9a-f]{6}$/i.test(s.customColorDark)) s.customColorDark = null;
     s.customDarkAuto = s.customDarkAuto !== false;
-    if (!BLINK_STYLES.includes(s.blinkStyle)) s.blinkStyle = "fade";
     s.caps = s.caps === true;
     s.capsBig = s.capsBig !== false;
     for (const [key, [min, max, , fallback]] of Object.entries(LIMITS)) {

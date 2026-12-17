@@ -3,6 +3,11 @@
 <link rel="stylesheet" href="popup.css">
 <header><h1>Fluent Text</h1><span class="logo"></span></header>
 
+<section id="access" hidden>
+  <p data-i18n="accessHelp"></p>
+  <button type="button" id="grant" data-i18n="accessGrant"></button>
+</section>
+
 <section>
   <label class="row"><span data-i18n="everywhere"></span><input type="checkbox" role="switch" id="enabled"></label>
   <label class="row">
@@ -51,14 +56,6 @@
   </div>
   <label class="slider"><span data-i18n="speed"></span><b id="speedValue"></b><input type="range" id="speed"></label>
   <small class="note" id="stillNote" data-i18n="reducedMotion" hidden></small>
-  <label class="row compact"><span data-i18n="blinkStyle"></span>
-    <select id="blinkStyle">
-      <option value="fade" data-i18n="blinkFade"></option>
-      <option value="sharp" data-i18n="blinkSharp"></option>
-      <option value="breathe" data-i18n="blinkBreathe"></option>
-      <option value="none" data-i18n="blinkNone"></option>
-    </select>
-  </label>
   <label class="slider"><span data-i18n="blink"></span><b id="blinkValue"></b><input type="range" id="blink"></label>
   <label class="slider"><span data-i18n="width"></span><b id="widthValue"></b><input type="range" id="width"></label>
   <label class="slider"><span data-i18n="height"></span><b id="heightValue"></b><input type="range" id="height"></label>

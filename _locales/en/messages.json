@@ -39,7 +39,7 @@
     "message": "Glide"
   },
   "blink": {
-    "message": "Blink style"
+    "message": "Blink"
   },
   "width": {
     "message": "Thickness"
@@ -70,24 +70,6 @@
   },
   "thisSiteOnly": {
     "message": "Only on this site"
-  },
-  "curve": {
-    "message": "Curve"
-  },
-  "curveSoft": {
-    "message": "Soft"
-  },
-  "curveBalanced": {
-    "message": "Balanced"
-  },
-  "curveLinear": {
-    "message": "Linear"
-  },
-  "curveBounce": {
-    "message": "Bounce"
-  },
-  "stretch": {
-    "message": "Stretch"
   },
   "caps": {
     "message": "Caps Lock"
@@ -143,21 +125,6 @@
   "reducedMotion": {
     "message": "Gliding is off: “reduce motion” is on."
   },
-  "blinkStyle": {
-    "message": "Style"
-  },
-  "blinkFade": {
-    "message": "Fade"
-  },
-  "blinkSharp": {
-    "message": "Sharp"
-  },
-  "blinkBreathe": {
-    "message": "Breathe"
-  },
-  "blinkNone": {
-    "message": "None"
-  },
   "sites": {
     "message": "Saved sites"
   },
@@ -173,8 +140,8 @@
   "removeSite": {
     "message": "Remove this site"
   },
-  "addSite": { 
-    "message": "Add a site" 
+  "addSite": {
+    "message": "Add a site"
   },
   "transferOpen": {
     "message": "Import / export"
@@ -211,5 +178,11 @@
   },
   "transferFailed": {
     "message": "Saving failed:"
+  },
+  "accessHelp": {
+    "message": "Fluent Text does not have access to all sites. Allow it, then reload the pages already open."
+  },
+  "accessGrant": {
+    "message": "Allow all sites"
   }
 }

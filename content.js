@@ -204,28 +204,12 @@
         { duration: MORPH, easing: "ease-out" });
     }
 
-    // Reste plein pendant la frappe, puis clignote selon le type choisi.
+    // Reste plein pendant la frappe, puis reprend le fondu.
     blink?.cancel();
-    blink = null;
-    if (settings.blinkStyle === "none") return;
-    const [frames, easing] = blinkFrames(settings.blinkStyle, max);
-    blink = caret.animate(frames, { duration: settings.blink, delay: 400, iterations: Infinity, easing });
-  }
-
-  // Images clés et courbe de chaque type de clignotement.
-  function blinkFrames(style, max) {
-    // Net : allumé la moitié du temps, éteint l'autre, sans transition.
-    if (style === "sharp") {
-      return [[{ opacity: max, offset: 0 }, { opacity: max, offset: 0.5 },
-        { opacity: 0, offset: 0.5 }, { opacity: 0, offset: 1 }], "linear"];
-    }
-    // Respiration : varie en continu sans jamais disparaître.
-    if (style === "breathe") {
-      return [[{ opacity: max, easing: "ease-in-out" }, { opacity: max * 0.25, easing: "ease-in-out" },
-        { opacity: max }], "linear"];
-    }
-    return [[{ opacity: max, offset: 0 }, { opacity: max, offset: 0.4 }, { opacity: 0, offset: 0.6 },
-      { opacity: 0, offset: 0.85 }, { opacity: max, offset: 1 }], "ease-in-out"];
+    blink = caret.animate(
+      [{ opacity: max, offset: 0 }, { opacity: max, offset: 0.4 }, { opacity: 0, offset: 0.6 },
+       { opacity: 0, offset: 0.85 }, { opacity: max, offset: 1 }],
+      { duration: settings.blink, delay: 400, iterations: Infinity, easing: "ease-in-out" });
   }
 
   function attach(el) {

@@ -39,7 +39,7 @@
     "message": "Deslizamiento"
   },
   "blink": {
-    "message": "Tipo de parpadeo"
+    "message": "Parpadeo"
   },
   "width": {
     "message": "Grosor"
@@ -70,24 +70,6 @@
   },
   "thisSiteOnly": {
     "message": "Solo en este sitio"
-  },
-  "curve": {
-    "message": "Curva"
-  },
-  "curveSoft": {
-    "message": "Suave"
-  },
-  "curveBalanced": {
-    "message": "Equilibrada"
-  },
-  "curveLinear": {
-    "message": "Lineal"
-  },
-  "curveBounce": {
-    "message": "Rebote"
-  },
-  "stretch": {
-    "message": "Estiramiento"
   },
   "caps": {
     "message": "Bloq Mayús"
@@ -143,21 +125,6 @@
   "reducedMotion": {
     "message": "Deslizamiento desactivado: «reducir movimiento» está activo."
   },
-  "blinkStyle": {
-    "message": "Tipo"
-  },
-  "blinkFade": {
-    "message": "Fundido"
-  },
-  "blinkSharp": {
-    "message": "Nítido"
-  },
-  "blinkBreathe": {
-    "message": "Respiración"
-  },
-  "blinkNone": {
-    "message": "Ninguno"
-  },
   "sites": {
     "message": "Sitios guardados"
   },
@@ -173,8 +140,8 @@
   "removeSite": {
     "message": "Quitar este sitio"
   },
-  "addSite": { 
-    "message": "Añadir un sitio" 
+  "addSite": {
+    "message": "Añadir un sitio"
   },
   "transferOpen": {
     "message": "Importar / exportar"
@@ -211,5 +178,11 @@
   },
   "transferFailed": {
     "message": "Error al guardar:"
+  },
+  "accessHelp": {
+    "message": "Fluent Text no tiene acceso a todos los sitios. Permítalo y recargue las páginas ya abiertas."
+  },
+  "accessGrant": {
+    "message": "Permitir todos los sitios"
   }
 }
