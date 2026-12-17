@@ -6,7 +6,7 @@
 
   let settings = sanitize({ ...DEFAULTS });
   let host, caret, blink, morph;
-  let caps = false; // Verr. Maj. active (lue sur les événements clavier et souris)
+  let capsLock = false, shiftDown = false; // lus sur les événements clavier et souris
   let fromNative = false; // au retour d'un mouvement, on part de l'aspect du curseur natif
   const MORPH = 160;
   let typedAt = -1000; // un défilement provoqué par la frappe ne doit pas faire basculer
@@ -36,9 +36,6 @@
     green: ["#34c759", "#30d158"], yellow: ["#ffcc00", "#ffd60a"]
   };
 
-  // Courbe de glissement fixe : douce (cubic-bezier(0, 0, 0.58, 1)).
-  const SOFT_CURVE = "cubic-bezier(0, 0, 0.58, 1)";
-
   // Vrai si la couleur (rgb/rgba) est claire, donc probablement posée sur un fond sombre.
   function isLight(color) {
     const n = color.match(/[\d.]+/g);
@@ -46,8 +43,19 @@
     return (0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2]) / 255 > 0.6;
   }
 
-  // Activée partout dès que l'extension est active.
-  const active = () => Boolean(settings.enabled);
+  // Les iframes suivent le réglage du site affiché dans l'onglet.
+  function siteName() {
+    const origins = location.ancestorOrigins;
+    if (origins && origins.length) {
+      try { return new URL(origins[origins.length - 1]).hostname; } catch (e) { /* origine opaque */ }
+    }
+    return location.hostname;
+  }
+  // Activée partout sauf sur les sites listés, ou désactivée partout sauf sur les sites listés.
+  function active() {
+    const site = siteName();
+    return settings.enabled ? !settings.disabledSites.includes(site) : settings.enabledSites.includes(site);
+  }
 
   function build() {
     if (host) return;
@@ -160,7 +168,7 @@
       return PALETTE[name][isLight(isInvisible(text) ? color : text) ? 1 : 0];
     };
     // Verr. Maj. active : couleur choisie et/ou curseur agrandi.
-    const alert = settings.caps && caps;
+    const alert = settings.caps && (capsLock || shiftDown);
     const big = alert && settings.capsBig;
     let paint = color;
     if (alert && settings.capsColor !== "none") paint = shade(settings.capsColor);
@@ -170,14 +178,13 @@
     const h = pos.h * settings.height / 100 * (big ? 1.3 : 1);
     const max = settings.opacity / 100;
     const left = pos.x - w / 2, top = pos.y + (pos.h - h) / 2;
-
     caret.style.width = w + "px";
     caret.style.height = h + "px";
     caret.style.opacity = max;
     caret.style.display = "block";
     keepAlive();
-    caret.style.transition = `transform ${ms}ms ${SOFT_CURVE}, height ${ms}ms ease-out, width ${ms}ms ease-out`;
     caret.style.transform = `translate(${left}px, ${top}px)`;
+    caret.style.transition = `transform ${ms}ms ease-out, height ${ms}ms ease-out, width ${ms}ms ease-out`;
 
     morph?.cancel();
     if (fromNative) {
@@ -302,14 +309,21 @@
 
   document.addEventListener("wheel", onWheel, { capture: true, passive: true });
 
-  // Verr. Maj. : lue sur chaque événement clavier ou souris (aucune autre API ne la donne).
-  function readCaps(e) {
-    const on = e.getModifierState?.("CapsLock") === true;
-    if (on === caps) return;
-    caps = on;
+  // Majuscules (Verr. Maj. ou Maj. maintenue) : lues sur chaque événement clavier ou souris,
+  // aucune autre API ne les donne.
+  function setCapital(lock, shift) {
+    if (lock === capsLock && shift === shiftDown) return;
+    capsLock = lock;
+    shiftDown = shift;
     if (settings.caps) { restyle = true; wake(); }
   }
+  function readCaps(e) {
+    if (!e.getModifierState) return;
+    setCapital(e.getModifierState("CapsLock"), e.getModifierState("Shift"));
+  }
   for (const type of ["keydown", "keyup", "pointerdown"]) document.addEventListener(type, readCaps, true);
+  // Maj. relâchée hors de la fenêtre : on n'en sait rien, on la considère relâchée.
+  window.addEventListener("blur", () => setCapital(capsLock, false));
 
   document.addEventListener("keydown", typing, true);
   document.addEventListener("beforeinput", typing, true);

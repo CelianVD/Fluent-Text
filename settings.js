@@ -17,11 +17,9 @@
   const CAPS_COLORS = ["none", "blue", "pink", "red", "green", "yellow"];
 
   const DEFAULTS = {
-    enabled: true,
-    color: "auto",
-    caps: false,
-    capsColor: "red",
-    capsBig: true
+    enabled: true, color: "auto",
+    caps: false, capsColor: "red", capsBig: true,
+    disabledSites: [], enabledSites: []
   };
   for (const [key, limit] of Object.entries(LIMITS)) DEFAULTS[key] = limit[3];
 
@@ -34,6 +32,11 @@
     s.capsBig = s.capsBig !== false;
     for (const [key, [min, max, , fallback]] of Object.entries(LIMITS)) {
       s[key] = Number.isFinite(s[key]) ? Math.min(max, Math.max(min, s[key])) : fallback;
+    }
+    // Sites désactivés (quand l'extension est active partout) et sites autorisés (quand
+    // elle est désactivée partout).
+    for (const list of ["disabledSites", "enabledSites"]) {
+      s[list] = Array.isArray(s[list]) ? s[list].filter(h => typeof h === "string") : [];
     }
     return s;
   }

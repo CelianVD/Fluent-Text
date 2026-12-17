@@ -3,8 +3,19 @@
 <link rel="stylesheet" href="popup.css">
 <header><h1>Fluent Text</h1><span class="logo"></span></header>
 
+<div id="permNotice" hidden>
+  <span data-i18n="permBefore"></span>
+  <strong data-i18n="permSetting"></strong> :
+  <a href="#" id="permLink" data-i18n="permLink"></a>
+  <span id="permHint" hidden data-i18n="permHint"></span>
+</div>
+
 <section>
   <label class="row"><span data-i18n="everywhere"></span><input type="checkbox" role="switch" id="enabled"></label>
+  <label class="row">
+    <span class="site"><span id="siteLabel" data-i18n="thisSite"></span><small id="siteHint" data-i18n="thisSiteOnly" hidden></small></span>
+    <input type="checkbox" role="switch" id="site">
+  </label>
 </section>
 
 <section>

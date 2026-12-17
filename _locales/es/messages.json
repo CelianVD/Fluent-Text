@@ -71,34 +71,28 @@
   "thisSiteOnly": {
     "message": "Solo en este sitio"
   },
-  "curve": {
-    "message": "Curva"
-  },
-  "curveSoft": {
-    "message": "Suave"
-  },
-  "curveBalanced": {
-    "message": "Equilibrada"
-  },
-  "curveLinear": {
-    "message": "Lineal"
-  },
-  "curveBounce": {
-    "message": "Rebote"
-  },
-  "stretch": {
-    "message": "Estiramiento"
-  },
   "caps": {
-    "message": "Bloq Mayús"
+    "message": "Mayús y Bloq Mayús"
   },
   "capsColor": {
-    "message": "Color con Bloq Mayús"
+    "message": "Color en mayúsculas"
   },
   "capsColorNone": {
     "message": "Sin cambio de color"
   },
   "capsBig": {
     "message": "Agrandar el cursor"
+  },
+  "permBefore": {
+    "message": "Para usar la extensión, hay que activar el ajuste"
+  },
+  "permSetting": {
+    "message": "Acceder a sus datos de todos los sitios web"
+  },
+  "permLink": {
+    "message": "aquí"
+  },
+  "permHint": {
+    "message": "Abra about:addons, elija Fluent Text y vaya a la pestaña Permisos."
   }
 }

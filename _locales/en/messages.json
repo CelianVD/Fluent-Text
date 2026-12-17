@@ -71,34 +71,28 @@
   "thisSiteOnly": {
     "message": "Only on this site"
   },
-  "curve": {
-    "message": "Curve"
-  },
-  "curveSoft": {
-    "message": "Soft"
-  },
-  "curveBalanced": {
-    "message": "Balanced"
-  },
-  "curveLinear": {
-    "message": "Linear"
-  },
-  "curveBounce": {
-    "message": "Bounce"
-  },
-  "stretch": {
-    "message": "Stretch"
-  },
   "caps": {
-    "message": "Caps Lock"
+    "message": "Shift and Caps Lock"
   },
   "capsColor": {
-    "message": "Color with Caps Lock"
+    "message": "Color for capitals"
   },
   "capsColorNone": {
     "message": "No color change"
   },
   "capsBig": {
     "message": "Enlarge caret"
+  },
+  "permBefore": {
+    "message": "To use the extension, you need to turn on the setting"
+  },
+  "permSetting": {
+    "message": "Access your data for all websites"
+  },
+  "permLink": {
+    "message": "here"
+  },
+  "permHint": {
+    "message": "Open about:addons, choose Fluent Text, then the Permissions tab."
   }
 }
