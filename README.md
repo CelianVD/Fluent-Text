@@ -1,6 +1,6 @@
 # Fluent Text
 
-![Version](https://img.shields.io/badge/version-1.15-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0-blue.svg)
 ![Licence MIT](https://img.shields.io/badge/Licence-MIT-green.svg)
 ![Firefox](https://img.shields.io/badge/Firefox-Compatible-0DBA2D?logo=firefox-browser&logoColor=white)
 ![Chrome](https://img.shields.io/badge/Chrome-Compatible-0DBA2D?logo=google-chrome&logoColor=white)
