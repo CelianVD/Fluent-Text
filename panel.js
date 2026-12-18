@@ -88,6 +88,9 @@
     const ratioFormat = new Intl.NumberFormat(api.i18n.getUILanguage(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     let mode = "light";
     let custom = s.color === "auto" ? "#007aff" : s.color; // dernière couleur choisie
+    // Le sélecteur n'existe que si la pastille multicolore est choisie. Un indicateur à part est
+    // nécessaire : la dernière couleur personnalisée peut être identique à un préréglage.
+    let customMode = s.color !== "auto" && !Object.values(PRESETS).includes(s.color);
     const cache = {}; // teinte/saturation/luminosité par onglet (évite les arrondis pendant le glissement)
     const el = {};
 
@@ -187,6 +190,7 @@
     for (const r of swatches) {
       r.onchange = () => {
         if (!r.checked) return;
+        customMode = r.value === "custom";
         if (r.value === "auto") { s.color = "auto"; persist(); return; }
         if (r.value === "custom") { picker.open = true; setLight(custom); return; }
         s.darkAuto = true; // un préréglage est un choix complet : la version sombre repart en automatique
@@ -227,7 +231,11 @@
       el.note.hidden = !(mode === "dark" && s.darkAuto);
 
       const preset = Object.keys(PRESETS).find(k => PRESETS[k] === s.color);
-      const current = s.color === "auto" ? "auto" : (preset ?? "custom");
+      // Réglages modifiés ailleurs (import…) : on suit la couleur enregistrée.
+      if (s.color === "auto") customMode = false;
+      else if (!preset) customMode = true;
+      const current = s.color === "auto" ? "auto" : (customMode ? "custom" : preset);
+      picker.hidden = !customMode;
       for (const r of swatches) r.checked = r.value === current;
     }
 
@@ -277,7 +285,6 @@
     const ask = on => {
       $("confirm").hidden = !on;
       $("reset").hidden = on;
-      for (const id of ["transfer", "settingsLink"]) if ($(id)) $(id).hidden = on;
       (on ? $("no") : $("reset")).focus();
     };
     $("reset").onclick = () => ask(true);
