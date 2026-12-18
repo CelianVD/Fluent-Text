@@ -96,10 +96,7 @@
     "message": "Abra about:addons, elija Fluent Text y vaya a la pestaña Permisos."
   },
   "settingsOpen": {
-    "message": "Todos los ajustes"
-  },
-  "settingsTitle": {
-    "message": "Fluent Text – Ajustes"
+    "message": "Opciones avanzadas"
   },
   "pickerTitle": {
     "message": "Color personalizado"
@@ -184,5 +181,8 @@
   },
   "importBad": {
     "message": "Este archivo no es una configuración válida de Fluent Text."
+  },
+  "back": {
+    "message": "Volver"
   }
 }
