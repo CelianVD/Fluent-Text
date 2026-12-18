@@ -94,5 +94,95 @@
   },
   "permHint": {
     "message": "Ouvrez about:addons, choisissez Fluent Text, puis l'onglet Autorisations."
+  },
+  "settingsOpen": {
+    "message": "Tous les paramètres"
+  },
+  "settingsTitle": {
+    "message": "Fluent Text – Paramètres"
+  },
+  "pickerTitle": {
+    "message": "Couleur personnalisée"
+  },
+  "onLight": {
+    "message": "Sur fond clair"
+  },
+  "onDark": {
+    "message": "Sur fond sombre"
+  },
+  "hexLabel": {
+    "message": "Hex"
+  },
+  "hue": {
+    "message": "Teinte"
+  },
+  "saturation": {
+    "message": "Saturation"
+  },
+  "lightness": {
+    "message": "Luminosité"
+  },
+  "darkAuto": {
+    "message": "Automatique"
+  },
+  "darkFollows": {
+    "message": "Suit la couleur claire"
+  },
+  "sitesTitle": {
+    "message": "Sites ignorés"
+  },
+  "sitesHelp": {
+    "message": "Le curseur fluide est désactivé sur ces sites. Collez une adresse : « exemple.fr » inclut aussi www.exemple.fr, et « *.exemple.fr » inclut tous les sous-sites."
+  },
+  "sitesAllowedTitle": {
+    "message": "Sites autorisés"
+  },
+  "sitesAllowedHelp": {
+    "message": "L'extension est désactivée partout : elle ne fonctionne que sur ces sites. Même syntaxe que les sites ignorés."
+  },
+  "sitePlaceholder": {
+    "message": "exemple.fr ou *.exemple.fr"
+  },
+  "siteAdd": {
+    "message": "Ajouter"
+  },
+  "siteRemove": {
+    "message": "Retirer"
+  },
+  "siteInvalid": {
+    "message": "Adresse invalide. Exemple : exemple.fr ou *.exemple.fr"
+  },
+  "siteDuplicate": {
+    "message": "Déjà dans la liste."
+  },
+  "siteFull": {
+    "message": "La liste est pleine."
+  },
+  "siteEmpty": {
+    "message": "Aucun site pour l'instant."
+  },
+  "siteRule": {
+    "message": "Défini par une règle de la liste"
+  },
+  "importExport": {
+    "message": "Import / export"
+  },
+  "exportHelp": {
+    "message": "Enregistrer tous vos réglages dans un fichier .json."
+  },
+  "importHelp": {
+    "message": "Charger un fichier .json exporté. Il remplace vos réglages actuels."
+  },
+  "exportBtn": {
+    "message": "Exporter"
+  },
+  "importBtn": {
+    "message": "Importer…"
+  },
+  "importOk": {
+    "message": "Réglages importés."
+  },
+  "importBad": {
+    "message": "Ce fichier n'est pas une configuration Fluent Text valide."
   }
 }

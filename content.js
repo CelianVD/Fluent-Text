@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { api, DEFAULTS, sanitize, load } = FluentSettings;
+  const { api, DEFAULTS, sanitize, load, listed } = FluentSettings;
   const { fieldRect, richRect } = FluentMeasure;
   const TYPES = ["text", "search", "url", "tel", ""];
 
@@ -30,7 +30,8 @@
 
   const SENSITIVE = /\b(cc-|one-time-code|current-password|new-password)/i;
 
-  // Couleurs système d'Apple : [version claire, version pour fond sombre].
+  // Couleurs système d'Apple pour le Verr. Maj. : [version claire, version pour fond sombre].
+  // (La couleur du curseur, elle, est un code hexadécimal par fond : voir settings.js.)
   const PALETTE = {
     blue: ["#007aff", "#0a84ff"], pink: ["#ff4fa8", "#ff69b8"], red: ["#ff3b30", "#ff453a"],
     green: ["#34c759", "#30d158"], yellow: ["#ffcc00", "#ffd60a"]
@@ -53,8 +54,10 @@
   }
   // Activée partout sauf sur les sites listés, ou désactivée partout sauf sur les sites listés.
   function active() {
-    const site = siteName();
-    return settings.enabled ? !settings.disabledSites.includes(site) : settings.enabledSites.includes(site);
+    // Les listes contiennent des règles (« exemple.fr » couvre aussi www., « *.exemple.fr »
+    // couvre les sous-domaines).
+    const rule = listed(settings.enabled ? settings.disabledSites : settings.enabledSites, siteName());
+    return settings.enabled ? !rule : !!rule;
   }
 
   function build() {
@@ -162,17 +165,22 @@
     // Le site masque volontairement le curseur (il dessine le sien) : on n'en ajoute pas.
     if (isInvisible(color)) return hideCaret();
     const ms = carried || performance.now() < snapUntil ? 0 : settings.speed;
-    const shade = name => {
-      // Le texte du champ indique si le fond est sombre (sinon, on se fie au curseur natif).
+    // Le texte du champ indique si le fond est sombre (sinon, on se fie au curseur natif).
+    const onDark = () => {
       const text = getComputedStyle(source).color;
-      return PALETTE[name][isLight(isInvisible(text) ? color : text) ? 1 : 0];
+      return isLight(isInvisible(text) ? color : text);
     };
+    const shade = name => PALETTE[name][onDark() ? 1 : 0];
     // Verr. Maj. active : couleur choisie et/ou curseur agrandi.
     const alert = settings.caps && (capsLock || shiftDown);
     const big = alert && settings.capsBig;
     let paint = color;
     if (alert && settings.capsColor !== "none") paint = shade(settings.capsColor);
-    else if (settings.color !== "auto") paint = shade(settings.color);
+    else if (settings.color !== "auto") {
+      // Version pour fond sombre quand le texte est clair ; tant qu'elle n'a pas été
+      // calculée (popup jamais ouvert), une seule couleur sert partout.
+      paint = settings.colorDark && onDark() ? settings.colorDark : settings.color;
+    }
     caret.style.background = paint;
     const w = settings.width * (big ? 1.6 : 1);
     const h = pos.h * settings.height / 100 * (big ? 1.3 : 1);
