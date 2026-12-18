@@ -277,7 +277,7 @@
     const ask = on => {
       $("confirm").hidden = !on;
       $("reset").hidden = on;
-      if ($("transfer")) $("transfer").hidden = on;
+      for (const id of ["transfer", "settingsLink"]) if ($(id)) $(id).hidden = on;
       (on ? $("no") : $("reset")).focus();
     };
     $("reset").onclick = () => ask(true);

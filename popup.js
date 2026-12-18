@@ -47,7 +47,7 @@ async function init() {
   try { site = new URL(tab.url).hostname; } catch (e) { /* page sans adresse lisible */ }
 
   $("siteLabel").textContent = site || t("thisSiteUnavailable");
-  $("openSettings").onclick = () => openSettings();
+  $("openSettings").onclick = $("settingsLink").onclick = () => openSettings();
   $("transfer").onclick = () => openSettings("#transfer");
 
   // Activée partout : l'interrupteur du site la désactive pour ce site. Désactivée partout :
