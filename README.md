@@ -1,6 +1,6 @@
 # Fluent Text
 
-![Version](https://img.shields.io/badge/version-2.0-blue.svg)
+![Version](https://img.shields.io/badge/version-2.1-blue.svg)
 ![Licence MIT](https://img.shields.io/badge/Licence-MIT-green.svg)
 ![Firefox](https://img.shields.io/badge/Firefox-Compatible-0DBA2D?logo=firefox-browser&logoColor=white)
 ![Chrome](https://img.shields.io/badge/Chrome-Compatible-0DBA2D?logo=google-chrome&logoColor=white)
@@ -16,9 +16,14 @@ Développé premièrement pour Firefox, **Fluent Text** est une **extension pour
 ## Fonctionnalités et limitations
 
 * Glissement fluide du curseur lors de la frappe
-* Couleur du curseur au choix : automatique (noir ou blanc selon le champ, par défaut), bleu, rose, rouge, vert ou jaune. Les couleurs s'éclaircissent légèrement sur fond sombre.
+* Couleur du curseur au choix : automatique (noir ou blanc selon le champ, par défaut), bleu, rose, rouge, vert, jaune ou **n'importe quelle couleur** via un sélecteur repliable (code hex, teinte, saturation, luminosité).
+  * Deux onglets, « Sur fond clair » et « Sur fond sombre », avec le contraste obtenu pour chacun (opacité comprise).
+  * La version sombre est calculée automatiquement : même teinte, éclaircie seulement si le contraste sur `#121212` est inférieur à 4,5:1. Elle suit la couleur claire, l'opacité et les préréglages tant qu'on ne la modifie pas ; le bouton « Automatique » rétablit la proposition.
+  * Le curseur prend la version sombre quand le texte du champ est clair.
 * Plusieurs paramètres personnalisables : le niveau de glissement, le clignotement, l'épaisseur, la hauteur et l'opacité du curseur, avec un bouton pour tout réinitialiser (après confirmation).
 * Indicateur de majuscules optionnel (désactivé par défaut) : le curseur change de couleur et/ou s'agrandit quand Verr. Maj. est active ou que la touche Maj. est maintenue. L'état est lu dès la première touche pressée dans la page.
+* **Page des paramètres** (roue crantée du popup) : tous les réglages du popup, plus la **liste des sites ignorés**. On y ajoute un site à partir de son adresse : `exemple.fr` inclut aussi `www.exemple.fr`, `*.exemple.fr` inclut le domaine et tous ses sous-sites. Plusieurs adresses peuvent être collées d'un coup.
+* **Import / export** de la configuration (réglages et listes de sites) dans un fichier `.json`, depuis la page des paramètres (le bouton à côté de « Réinitialiser » du popup l'ouvre directement).
 * Réglages synchronisés entre vos appareils (via la synchronisation du navigateur).
 * Interface en français, anglais et espagnol (selon la langue du navigateur).
 * **Il est possible de désactiver l'extension partout ou que pour le site actuel** pour permettre à chacun de désactiver sur les sites qui pourraient ne pas marcher convenablement. Désactivée partout, l'interrupteur du site devient « Uniquement sur ce site » : on peut ainsi n'activer l'extension que sur quelques sites. D'ailleurs, il n'est pas garanti que l'extension marchera sur tous les sites.

@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<title data-i18n="settingsTitle"></title>
+<link rel="stylesheet" href="popup.css">
+<body class="page">
+<header><h1>Fluent Text</h1><span class="logo"></span></header>
+
+<section>
+  <label class="row"><span data-i18n="everywhere"></span><input type="checkbox" role="switch" id="enabled"></label>
+</section>
+
+<section>
+  <input type="text" id="preview" value="" spellcheck="false">
+  <div class="colors" role="radiogroup" data-i18n-aria="color">
+    <span data-i18n="color"></span>
+    <div class="swatches">
+      <input type="radio" name="color" value="auto" class="swatch" data-i18n-label="colorAuto">
+      <input type="radio" name="color" value="blue" class="swatch" data-i18n-label="colorBlue">
+      <input type="radio" name="color" value="pink" class="swatch" data-i18n-label="colorPink">
+      <input type="radio" name="color" value="red" class="swatch" data-i18n-label="colorRed">
+      <input type="radio" name="color" value="green" class="swatch" data-i18n-label="colorGreen">
+      <input type="radio" name="color" value="yellow" class="swatch" data-i18n-label="colorYellow">
+      <input type="radio" name="color" value="custom" class="swatch" data-i18n-label="pickerTitle">
+    </div>
+  </div>
+  <div id="picker"></div>
+  <label class="slider"><span data-i18n="speed"></span><b id="speedValue"></b><input type="range" id="speed"></label>
+  <label class="slider"><span data-i18n="blink"></span><b id="blinkValue"></b><input type="range" id="blink"></label>
+  <label class="slider"><span data-i18n="width"></span><b id="widthValue"></b><input type="range" id="width"></label>
+  <label class="slider"><span data-i18n="height"></span><b id="heightValue"></b><input type="range" id="height"></label>
+  <label class="slider"><span data-i18n="opacity"></span><b id="opacityValue"></b><input type="range" id="opacity"></label>
+</section>
+
+<section>
+  <label class="row compact"><span data-i18n="caps"></span><input type="checkbox" role="switch" id="caps"></label>
+  <div id="capsOptions" hidden>
+    <div class="colors" role="radiogroup" data-i18n-aria="capsColor">
+      <span data-i18n="color"></span>
+      <div class="swatches">
+        <input type="radio" name="capsColor" value="none" class="swatch" data-i18n-label="capsColorNone">
+        <input type="radio" name="capsColor" value="blue" class="swatch" data-i18n-label="colorBlue">
+        <input type="radio" name="capsColor" value="pink" class="swatch" data-i18n-label="colorPink">
+        <input type="radio" name="capsColor" value="red" class="swatch" data-i18n-label="colorRed">
+        <input type="radio" name="capsColor" value="green" class="swatch" data-i18n-label="colorGreen">
+        <input type="radio" name="capsColor" value="yellow" class="swatch" data-i18n-label="colorYellow">
+      </div>
+    </div>
+    <label class="row compact"><span data-i18n="capsBig"></span><input type="checkbox" role="switch" id="capsBig"></label>
+  </div>
+</section>
+
+<section class="block" id="ignoredSection">
+  <h2 data-i18n="sitesTitle"></h2>
+  <p class="help" data-i18n="sitesHelp"></p>
+  <form class="add" id="ignoredForm">
+    <input type="text" id="ignoredInput" data-i18n-placeholder="sitePlaceholder" autocomplete="off" spellcheck="false">
+    <button type="submit" class="pill solid" data-i18n="siteAdd"></button>
+  </form>
+  <p class="error" id="ignoredError" role="alert" hidden></p>
+  <ul class="sites" id="ignoredList"></ul>
+</section>
+
+<section class="block" id="allowedSection" hidden>
+  <h2 data-i18n="sitesAllowedTitle"></h2>
+  <p class="help" data-i18n="sitesAllowedHelp"></p>
+  <form class="add" id="allowedForm">
+    <input type="text" id="allowedInput" data-i18n-placeholder="sitePlaceholder" autocomplete="off" spellcheck="false">
+    <button type="submit" class="pill solid" data-i18n="siteAdd"></button>
+  </form>
+  <p class="error" id="allowedError" role="alert" hidden></p>
+  <ul class="sites" id="allowedList"></ul>
+</section>
+
+<details class="pane fold" id="transferPane">
+  <summary data-i18n="importExport"></summary>
+  <div class="transfer">
+    <div class="line">
+      <p class="help" data-i18n="exportHelp"></p>
+      <button type="button" class="pill solid" id="export" data-i18n="exportBtn"></button>
+    </div>
+    <div class="line">
+      <p class="help" data-i18n="importHelp"></p>
+      <button type="button" class="pill solid" id="import" data-i18n="importBtn"></button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="status" id="status" role="status" hidden></p>
+  </div>
+</details>
+
+<footer>
+  <button type="button" id="reset" data-i18n="reset"></button>
+  <button type="button" id="transfer" data-i18n="importExport"></button>
+  <span id="confirm" hidden>
+    <span data-i18n="resetAsk"></span>
+    <button type="button" id="no" data-i18n="cancel"></button>
+    <button type="button" id="yes" class="danger" data-i18n="confirm"></button>
+  </span>
+</footer>
+
+<script src="settings.js"></script>
+<script src="color.js"></script>
+<script src="measure.js"></script>
+<script src="panel.js"></script>
+<script src="options.js"></script>
+<script src="content.js"></script>

@@ -94,5 +94,95 @@
   },
   "permHint": {
     "message": "Open about:addons, choose Fluent Text, then the Permissions tab."
+  },
+  "settingsOpen": {
+    "message": "All settings"
+  },
+  "settingsTitle": {
+    "message": "Fluent Text – Settings"
+  },
+  "pickerTitle": {
+    "message": "Custom color"
+  },
+  "onLight": {
+    "message": "On light background"
+  },
+  "onDark": {
+    "message": "On dark background"
+  },
+  "hexLabel": {
+    "message": "Hex"
+  },
+  "hue": {
+    "message": "Hue"
+  },
+  "saturation": {
+    "message": "Saturation"
+  },
+  "lightness": {
+    "message": "Lightness"
+  },
+  "darkAuto": {
+    "message": "Automatic"
+  },
+  "darkFollows": {
+    "message": "Follows the light color"
+  },
+  "sitesTitle": {
+    "message": "Ignored sites"
+  },
+  "sitesHelp": {
+    "message": "The smooth caret is turned off on these sites. Paste an address: “example.com” also covers www.example.com, and “*.example.com” covers every subdomain."
+  },
+  "sitesAllowedTitle": {
+    "message": "Allowed sites"
+  },
+  "sitesAllowedHelp": {
+    "message": "The extension is off everywhere: it only runs on these sites. Same syntax as ignored sites."
+  },
+  "sitePlaceholder": {
+    "message": "example.com or *.example.com"
+  },
+  "siteAdd": {
+    "message": "Add"
+  },
+  "siteRemove": {
+    "message": "Remove"
+  },
+  "siteInvalid": {
+    "message": "Invalid address. Example: example.com or *.example.com"
+  },
+  "siteDuplicate": {
+    "message": "Already in the list."
+  },
+  "siteFull": {
+    "message": "The list is full."
+  },
+  "siteEmpty": {
+    "message": "No sites yet."
+  },
+  "siteRule": {
+    "message": "Set by a rule in the list"
+  },
+  "importExport": {
+    "message": "Import / export"
+  },
+  "exportHelp": {
+    "message": "Save all your settings to a .json file."
+  },
+  "importHelp": {
+    "message": "Load an exported .json file. It replaces your current settings."
+  },
+  "exportBtn": {
+    "message": "Export"
+  },
+  "importBtn": {
+    "message": "Import…"
+  },
+  "importOk": {
+    "message": "Settings imported."
+  },
+  "importBad": {
+    "message": "This file is not a valid Fluent Text configuration."
   }
 }
