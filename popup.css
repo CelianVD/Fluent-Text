@@ -1,7 +1,7 @@
 :root { --accent: #5b6cff; --bg: #f4f4f7; --card: #fff; --text: #14151a; --soft: #6b6e7a; --muted: #d5d6de; --line: #0000000f; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { --accent: #7c89ff; --bg: #0f1014; --card: #1a1b21; --text: #f1f2f6; --soft: #9a9dab; --muted: #383a45; --line: #ffffff12; } }
 * { box-sizing: border-box; margin: 0; }
-body { width: 288px; padding: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 13px system-ui, sans-serif; }
+body { width: 288px; margin: 0 auto; padding: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 13px system-ui, sans-serif; }
 
 #permNotice { margin-top: 8px; padding: 10px 12px; border-radius: 14px; font-size: 12px; line-height: 1.45; background: color-mix(in srgb, #ff9f0a 16%, var(--card)); border: 1px solid color-mix(in srgb, #ff9f0a 45%, transparent); }
 #permNotice a { color: var(--accent); font-weight: 600; }
@@ -162,3 +162,22 @@ h2 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
 
 :focus-visible:not(#preview) { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+/* ---- Page d'options ouverte dans un onglet (Android, ou ordinateur : fenêtre large) ----
+   Le popup d'ordinateur fait 288 px de large et n'est pas concerné. */
+@media ((hover: none) and (pointer: coarse)), (min-width: 600px) {
+  body { width: auto; max-width: 480px; margin: 0 auto; overflow-y: auto; }
+  .page-pane { width: 100%; max-height: none; padding: 16px; }
+}
+
+/* ---- Écrans tactiles (Firefox Android) : texte et cibles agrandis, pas d'effet de survol ---- */
+@media (hover: none) and (pointer: coarse) {
+  body { font-size: 15px; }
+  h1 { font-size: 20px; }
+  .row { min-height: 52px; }
+  .row.compact { min-height: 48px; }
+  .swatches { gap: 10px; }
+  .swatch { width: 28px; height: 28px; }
+  input[type=range] { height: 32px; }
+  footer button, .back, .pill { min-height: 40px; }
+  section:hover, .card:hover, .swatch:hover, .gear:hover { transform: none; box-shadow: none; }
+}

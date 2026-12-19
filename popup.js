@@ -97,7 +97,11 @@ async function init() {
   ctx.render();
   const [tab] = await api.tabs.query({ active: true, currentWindow: true });
   let site = "";
-  try { site = new URL(tab.url).hostname; } catch (e) { /* page sans adresse lisible */ }
+  try {
+    // Seuls les sites web comptent : ouvert comme page d'options, l'onglet actif est l'extension elle-même.
+    const url = new URL(tab.url);
+    if (/^https?:$/.test(url.protocol)) site = url.hostname;
+  } catch (e) { /* page sans adresse lisible */ }
 
   $("siteLabel").textContent = site || t("thisSiteUnavailable");
 
